@@ -14,7 +14,7 @@
 <meta property="og:title" content="Saint Lucia case study, HydroClimEX Lab">
 <meta property="og:description" content="How one tropical storm floods an airport and stalls an island economy: compound flood modelling and interconnected infrastructure risk in Saint Lucia, by the HydroClimEX Lab at Western University.">
 <meta property="og:url" content="https://hydroclimex.ca/saint-lucia.html">
-<meta property="og:image" content="https://hydroclimex.ca/img/photos/middlesex-2024.jpg">
+<meta property="og:image" content="https://hydroclimex.ca/img/stlucia/airport-flood-depth.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/brand/favicon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -86,7 +86,7 @@
     <div class="txt">
       <p class="num">Chapter 2 · The network</p>
       <h2>From flood maps to a map of dependencies</h2>
-      <p class="muted">A flooded taxiway matters because of what depends on it. With RiskLogik, we mapped the island's infrastructure as a network of entities and the links between them, then used the Strongest Path Method to score each entity by how much it can disrupt others (global impact) and how exposed it is to failures elsewhere (global vulnerability). We compared non-flood and flood conditions and tested the rankings with a sensitivity analysis.</p>
+      <p class="muted">A flooded taxiway matters because of what depends on it. With Nick Martyn and the RiskLogik team, we mapped the island's infrastructure as a network of entities and the links between them on the RiskLogik platform, then used its Strongest Path Method to score each entity by how much it can disrupt others (global impact) and how exposed it is to failures elsewhere (global vulnerability). We compared non-flood and flood conditions and tested the rankings with a sensitivity analysis.</p>
       <p class="finding">The ranking points to where flood mitigation buys the most: backup electricity generators, the runway and the taxiway and apron first, then transportation, electricity and information and communication services.</p>
       <div class="paperlist"><a href="https://doi.org/10.1016/j.scs.2020.102516" target="_blank" rel="noopener">A flood risk assessment framework for interdependent infrastructure systems in coastal environments</a><span>Najafi, Zhang and Martyn, Sustainable Cities and Society, 2021</span></div>
     </div>
@@ -101,10 +101,10 @@
     <div class="txt">
       <p class="num">Chapter 3 · The dynamics</p>
       <h2>Failure has a timeline, and so does recovery</h2>
-      <p class="muted">Soheil Bakhtiari's doctoral research turned the static network into a probabilistic, time-aware one. A Bayesian network first replaced fixed scores with failure probabilities that update as hazards strike (BN-SPM). A dynamic Bayesian network then followed each entity hour by hour, as flooding knocks facilities out and as they come back. The latest version adds four operating states per entity, fuzzy sets for expert judgement, and a second hazard: landslides cutting links between systems.</p>
+      <p class="muted">Soheil Bakhtiari's doctoral research turned the static network into a probabilistic, time-aware one. Starting from the RiskLogik dependency network and Strongest Path Method, a Bayesian network first replaced fixed scores with failure probabilities that update as hazards strike (BN-SPM). A dynamic Bayesian network then followed each entity hour by hour, as flooding knocks facilities out and as they come back. The latest version adds four operating states per entity, fuzzy sets for expert judgement, and a second hazard: landslides cutting links between systems.</p>
       <p class="finding">Hewanorra International Airport is the most vulnerable entity even before any hazard, because so much depends on it. Tourism recovers last: it waits for the airport and the roads.</p>
       <p class="muted">In modelled scenarios from the newest work, tourism's resilience index (a model measure of how much function a system keeps and recovers) falls from 45 percent under baseline flooding to 39 percent with climate change and to 35 percent when landslides are added, while the climate change scenario also spreads impacts more widely across the island.</p>
-      <div class="who"><img src="img/people/soheil-bakhtiari.jpg" alt=""><div><b>Soheil Bakhtiari</b>PhD 2024, co-supervised with Katsuichiro Goda; now Senior Facility Project Engineer, PowerCo</div></div>
+      <div class="who"><img src="img/people/soheil-bakhtiari.jpg" alt=""><div><b>Soheil Bakhtiari</b>PhD 2024, now Senior Project Specialist, PowerCo</div></div>
     </div>
     <div class="figs">
       <figure><img src="img/stlucia/airport-network.jpg" alt="Network diagram: flooding of the runway, taxiway and apron, and fire and rescue building propagates to airport services, airport normal operations, transportation and tourism" loading="lazy" width="1400" height="1240"><figcaption>The airport dependency network used in the dynamic Bayesian network: flooded facilities in the target area pass disruption to six airport services, then to airport operations, transportation and tourism. Bakhtiari et al. (2025).</figcaption></figure>
@@ -197,11 +197,14 @@
         <div class="tm"><img src="img/people/ying-zhang.jpg" alt="Portrait of Ying (Katrina) Zhang" loading="lazy"><div><b>Ying (Katrina) Zhang</b><span>MESc 2019. Compound flood modelling</span></div></div>
         <div class="tm"><img src="img/people/soheil-bakhtiari.jpg" alt="Portrait of Soheil Bakhtiari" loading="lazy"><div><b>Soheil Bakhtiari</b><span>PhD 2024. Multihazard risk of interconnected infrastructure</span></div></div>
         <div class="tm"><img src="img/people/reza-najafi.jpg" alt="Portrait of Reza Najafi" loading="lazy"><div><b>Reza Najafi</b><span>Principal investigator</span></div></div>
-        <div class="tm"><span class="ph" aria-hidden="true">KG</span><div><b>Katsuichiro Goda</b><span>Western University, Earth Sciences; co-supervisor</span></div></div>
+        <div class="tm"><span class="ph" aria-hidden="true">KG</span><div><b>Katsuichiro Goda</b><span>Western University, Earth Sciences</span></div></div>
         <div class="tm"><span class="ph" aria-hidden="true">HP</span><div><b>Hassan Peerhossaini</b><span>Western University and Université Paris Cité</span></div></div>
-        <div class="tm"><span class="ph" aria-hidden="true">NM</span><div><b>Nick Martyn</b><span>RiskLogik and University of Toronto</span></div></div>
+        <div class="tm"><span class="ph" aria-hidden="true">NM</span><div><b>Nick Martyn</b><span>Founder and CEO, RiskLogik; University of Toronto</span></div></div>
+        <div class="tm"><span class="ph" aria-hidden="true">CC</span><div><b>Charles Chamberlain</b><span>RiskLogik</span></div></div>
+        <div class="tm"><span class="ph" aria-hidden="true">AH</span><div><b>Alexander Hay</b><span>Southern Harbour</span></div></div>
       </div>
-      <p class="muted small" style="margin-top:16px">Early flood modelling was carried out for Deep Logic Solutions. Infrastructure network analysis used the RiskLogik platform.</p>
+      <p class="muted small" style="margin-top:16px">Early flood modelling was carried out for RiskLogik, a division of Deep Logic Solutions. Infrastructure network analysis used the RiskLogik platform. Nick Martyn later presented his work on collateral value at risk in floods at the 2023 Western, CMRR and ICLR multihazard workshop.</p>
+      <figure style="margin-top:20px"><img src="img/photos/cmrr-iclr-workshop-2023.jpg" alt="Participants of the 2023 joint NHP, CMRR and ICLR multihazard risk and resilience workshop at Western" loading="lazy" width="1600" height="1200"><figcaption>Participants of the 2023 joint NHP, CMRR and ICLR multihazard workshop at Western, where RiskLogik presented</figcaption></figure>
       <div class="btns" style="margin-top:18px"><a class="btn primary" href="research.html#resilience">Infrastructure resilience research</a><a class="btn" href="join.html">Work on questions like this</a></div>
     </div>
   </div>
