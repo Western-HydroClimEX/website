@@ -127,6 +127,49 @@ table.x-t tbody tr:hover td{background:var(--band)}
 .x-howto p{margin:0;font-size:.9rem;color:var(--muted)}
 .x-note{font-size:.84rem;color:var(--muted)}
 .x-noscript{padding:20px;background:var(--surface)}
+/* outlook status chip */
+.x-chip{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:max-content}
+.x-chip i{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.x-cats{display:grid;gap:5px}
+.x-cats div{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--ink)}
+.x-cats i{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.25)}
+/* compare swipe */
+.x-divider{position:absolute;top:0;bottom:0;width:0;z-index:590;display:none;pointer-events:none}
+.x-divider::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.45)}
+.x-handle{position:absolute;top:50%;left:-19px;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:ew-resize;pointer-events:auto;display:grid;place-items:center;color:#0E2233;font-size:15px;touch-action:none}
+.x-cmp .x-divider{display:block}
+.x-side-lbl{position:absolute;top:12px;z-index:595;padding:8px 10px;display:none;gap:6px;font-size:.76rem;max-width:min(300px,44%)}
+.x-cmp .x-side-lbl{display:grid}
+.x-cmp .x-ctrl{display:none}
+.x-side-lbl b{font-size:.68rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.x-side-lbl select{font:inherit;font-size:.78rem;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);max-width:100%}
+#lblL{left:12px}#lblR{right:56px;top:104px}
+.x-cmp .x-base{display:none}
+@media (max-width:760px){
+ .x-side-lbl{max-width:46%;font-size:.7rem;padding:6px}
+ .x-side-lbl select{font-size:.72rem}
+ #lblR{right:12px;top:auto;bottom:240px}
+ #pnote{display:none}
+ .x-time{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px 10px}
+ .x-stop small{display:none}
+ .x-stop{font-size:.68rem}
+}
+/* guide */
+.x-guide{position:absolute;inset:0;z-index:700;display:none;place-items:center;background:rgba(8,20,30,.45);padding:16px}
+.x-guide.on{display:grid}
+.x-guide .card{max-width:460px;background:var(--surface);color:var(--ink);border-radius:12px;padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:grid;gap:12px}
+.x-guide h3{margin:0;font-size:1.1rem}
+.x-guide ol{margin:0;padding-left:20px;display:grid;gap:7px;font-size:.88rem;color:var(--muted)}
+.x-guide ol b{color:var(--ink)}
+.x-guide .note{font-size:.76rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+/* angles */
+.x-ang svg{width:100%;height:auto;display:block}
+.x-ang text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+/* primer */
+.x-primer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:34px}
+@media (max-width:860px){.x-primer{grid-template-columns:minmax(0,1fr)}}
+.x-primer svg{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
+.x-primer svg text{font-family:var(--body)}
 </style>
 </head>
 <body>
@@ -158,7 +201,8 @@ table.x-t tbody tr:hover td{background:var(--band)}
         <button class="x-collapse" type="button" id="collapse" aria-expanded="true">Hide</button>
         <div class="x-mini" id="mini"></div>
         <div><span class="lbl">Show</span><div class="x-seg" id="s-metric">
-          <button type="button" data-v="tau" aria-pressed="true">Dependence</button>
+          <button type="button" data-v="out" aria-pressed="true" title="A plain-language summary of how the frequency of compound events changes, and whether models agree">Outlook</button>
+          <button type="button" data-v="tau" aria-pressed="false">Dependence</button>
           <button type="button" data-v="jrp" aria-pressed="false">Joint return period</button>
           <button type="button" data-v="chg" aria-pressed="false">Change</button>
         </div></div>
@@ -172,7 +216,9 @@ table.x-t tbody tr:hover td{background:var(--band)}
 
       <div class="x-float x-tools">
         <form id="find" role="search"><input id="q" type="search" placeholder="Find a place, e.g. Tofino" aria-label="Find a coastal place"><button class="x-ib" type="submit">Go</button></form>
-        <button class="x-ib" type="button" id="fs" title="Full screen">⤢</button>
+        <button class="x-ib" type="button" id="cmp" aria-pressed="false" title="Swipe between two settings">Compare</button>
+        <button class="x-ib" type="button" id="help" title="How to use this map" aria-label="How to use this map">?</button>
+        <button class="x-ib" type="button" id="fs" title="Full screen" aria-label="Full screen">⤢</button>
       </div>
       <div class="x-float x-base" role="group" aria-label="Basemap">
         <button class="x-ib" type="button" data-base="ocean" aria-pressed="true">Ocean</button>
@@ -181,6 +227,29 @@ table.x-t tbody tr:hover td{background:var(--band)}
       </div>
       <div class="x-float x-msg" id="msg" role="status"></div>
       <div class="x-float x-legend" id="legend" aria-live="polite"></div>
+      <div class="x-divider" id="divider"><button class="x-handle" type="button" id="handle" aria-label="Drag to compare the two sides">⇔</button></div>
+      <div class="x-float x-side-lbl" id="lblL"><b>Left side</b>
+        <select id="lMethod" aria-label="Left side event definition"><option value="BMsurge">Max surge</option><option value="BMprecip">Max rain</option><option value="POT">Peaks over threshold</option></select>
+        <select id="lPeriod" aria-label="Left side period"><option value="0">2006 to 2025</option><option value="1">2031 to 2050</option><option value="2">2061 to 2080</option><option value="3">2080 to 2099</option></select>
+        <select id="lMetric" aria-label="What both sides show"><option value="out">Outlook</option><option value="tau">Dependence</option><option value="jrp">Joint return period</option><option value="chg">Change</option></select>
+        <button class="x-ib" type="button" id="cmpOff">Close compare</button>
+      </div>
+      <div class="x-float x-side-lbl" id="lblR"><b>Right side</b>
+        <select id="rMethod" aria-label="Right side event definition"><option value="BMsurge">Max surge</option><option value="BMprecip">Max rain</option><option value="POT">Peaks over threshold</option></select>
+        <span style="font-size:.72rem;color:var(--muted)">Period: use the timeline below</span>
+      </div>
+      <div class="x-guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="card">
+        <h3 id="gTitle">How to use this map</h3>
+        <ol>
+          <li><b>Choose what to show.</b> Outlook gives a plain-language answer; Dependence, Joint return period and Change show the numbers behind it.</li>
+          <li><b>Choose an event definition.</b> The three ways of picking compound events give different answers, which is one of the study's main messages.</li>
+          <li><b>Move through time.</b> Click a period on the timeline or press play.</li>
+          <li><b>Click a site</b> on the map or the latitude chart, or search for a town, to see its full story, including how closely surge and rain are linked.</li>
+          <li><b>Compare</b> swipes between two settings, such as today against late century, or one event definition against another.</li>
+        </ol>
+        <p class="note">For research, education and planning support. Results come from four regional climate models under a high emissions scenario and do not replace site-specific engineering analysis.</p>
+        <button class="btn primary" type="button" id="gOk" style="justify-self:start">Got it, let me explore</button>
+      </div></div>
 
       <div class="x-float x-time" role="group" aria-label="Time period">
         <button class="x-play" type="button" id="play" aria-label="Play through the periods"><svg viewBox="0 0 16 16" id="playico"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
@@ -222,10 +291,31 @@ table.x-t tbody tr:hover td{background:var(--band)}
 
 <section style="background:var(--band);border-top:1px solid var(--line)">
 <div class="wrap">
+  <div class="x-primer">
+    <svg viewBox="0 0 560 300" role="img" aria-labelledby="prT prD"><title id="prT">How compound coastal flooding happens</title><desc id="prD">A storm pushes sea water onto the coast as storm surge while heavy rain falls on the land; where both arrive together, river and drainage water cannot drain to the sea and flooding is deeper.</desc>
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7A93"/><stop offset="1" stop-color="#B8C9D8"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA3"/><stop offset="1" stop-color="#0E3558"/></linearGradient></defs>
+      <rect width="560" height="300" fill="url(#sky)"/>
+      <g fill="#E9EEF3" opacity=".95"><ellipse cx="360" cy="52" rx="78" ry="26"/><ellipse cx="420" cy="40" rx="56" ry="24"/><ellipse cx="300" cy="60" rx="46" ry="18"/></g>
+      <g stroke="#E9EEF3" stroke-width="2" stroke-linecap="round" opacity=".85"><line x1="300" y1="84" x2="292" y2="104"/><line x1="330" y1="88" x2="322" y2="108"/><line x1="360" y1="84" x2="352" y2="104"/><line x1="390" y1="88" x2="382" y2="108"/><line x1="420" y1="84" x2="412" y2="104"/><line x1="450" y1="80" x2="442" y2="100"/><line x1="316" y1="118" x2="308" y2="138"/><line x1="376" y1="118" x2="368" y2="138"/><line x1="436" y1="114" x2="428" y2="134"/></g>
+      <path d="M0 196 C60 186 110 184 170 190 L230 200 L230 300 L0 300Z" fill="url(#sea)"/>
+      <path d="M0 214 C60 206 110 204 170 210 L230 216 L230 300 L0 300Z" fill="#0E3558" opacity=".35"/>
+      <path d="M230 200 L560 168 L560 300 L230 300Z" fill="#7C8B6A"/>
+      <path d="M230 200 C300 196 340 194 390 188 C440 184 500 182 560 178 L560 186 C500 190 440 192 392 196 C340 202 300 204 232 206Z" fill="#3E7DB3" opacity=".9"/>
+      <path d="M205 196 L262 196 L262 214 L205 214Z" fill="#3E7DB3" opacity=".55"/>
+      <g fill="#E9EEF3"><rect x="270" y="168" width="22" height="22"/><path d="M267 170 L281 156 L295 170Z" fill="#C24F29"/><rect x="304" y="172" width="18" height="18"/><path d="M301 174 L313 162 L325 174Z" fill="#C24F29"/></g>
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M60 176 L150 176"/><path d="M138 166 L152 176 L138 186"/></g>
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M520 196 L420 202"/><path d="M432 192 L418 202 L432 211"/></g>
+      <g font-size="14" font-weight="700" fill="#fff"><text x="22" y="164">Storm surge</text><text x="436" y="232">River and</text><text x="436" y="250">drainage water</text><text x="470" y="112">Heavy rain</text></g>
+      <rect x="196" y="252" width="200" height="34" rx="8" fill="#C24F29"/><text x="296" y="274" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Both at once: deeper flooding</text>
+    </svg>
+    <div><h2 style="margin:0 0 10px">Why compound flooding matters</h2><p class="muted" style="margin:0 0 10px">A storm can push sea water onto the coast as storm surge while also dropping heavy rain on the land. When both arrive together, swollen rivers and storm drains cannot empty into a raised sea, so water backs up and floods are deeper and longer than either driver would cause alone.</p><p class="muted" style="margin:0">Designs that treat surge and rain separately can underestimate this risk. This explorer shows where along the Pacific coast the two drivers tend to coincide, and how that is projected to change.</p></div>
+  </div>
   <div class="x-howto">
     <div><h3>Dependence</h3><p>Kendall's tau measures how strongly extreme surge and extreme precipitation tend to occur together at a site. Positive values mean that when one is high the other tends to be high too, so both can hit the coast at once. The map shows the mean across four regional climate models.</p></div>
     <div><h3>Joint return period</h3><p>The average number of years between compound events in which daily maximum surge and daily precipitation both exceed their own 98th percentile (for precipitation, the 98th percentile of wet days with at least 1 mm). It comes from a copula fitted to the paired events (the "AND" scenario). Shorter means more frequent. We show the median of the four models, because single models can give extremely large values where events almost never coincide.</p></div>
     <div><h3>Change and agreement</h3><p>Change is the percent change in the joint return period from the 2006 to 2025 baseline, averaged over the models and capped at +300%; where a compound event never occurs in the baseline but does in the future, the change is set to minus 100%. Warm colours mean compound events become more frequent. The agreement switch shows where at least 3 of 4 models agree on the direction, a simpler check than the bootstrap significance test in the paper.</p></div>
+    <div><h3>Outlook</h3><p>A plain-language summary for each site and period: compound events at least twice as frequent, more frequent, little change, less frequent, or models disagree (fewer than 3 of 4 models agree on the direction). It is built from the change in joint return period and the model agreement shown in the other views.</p></div>
+    <div><h3>The angle between surge and rain</h3><p>In each site's panel, surge and rain are drawn as two arrows. The narrower the angle, the more closely the two drivers move together; 90° means they are unrelated. The angle is the arccosine of a correlation estimated from Kendall's tau, following the "Angles" visualization of Radfar, Boumis, Moftakhari and colleagues (Geoscience Communication, 2025).</p></div>
   </div>
   <div class="prose" style="margin-top:34px;max-width:none">
     <h2 style="margin:0">Source and data</h2>
@@ -258,122 +348,166 @@ var ZONES=['West','Northwest','British Columbia','Alaska'];
 var ZB={West:[[35.5,-125.5],[42,-120]],Northwest:[[42,-125.5],[48.5,-121.5]],'British Columbia':[[48,-134],[55,-122]],Alaska:[[54.5,-146],[60.5,-130]]};
 var STORIES=[
   {metric:'tau',method:'BMprecip',period:0,agree:false,fit:null},
-  {metric:'chg',method:'POT',period:3,agree:true,fit:[[53,-146],[60.6,-127]]},
-  {metric:'chg',method:'BMsurge',period:3,agree:false,fit:ZB['British Columbia']}
+  {metric:'out',method:'POT',period:3,agree:false,fit:[[53,-146],[60.6,-127]]},
+  {metric:'out',method:'BMsurge',period:3,agree:false,fit:ZB['British Columbia'],cmp:{method:'POT',period:3}}
 ];
 // entry: [tau, tau_sd, tau_agree, jrp, jrp_log10sd, chg, chg_agree]
-var S={metric:'tau',method:'BMsurge',period:0,agree:false,sel:null,base:'ocean'};
+var S={metric:'out',method:'POT',period:3,agree:false,sel:null,base:'ocean',cmp:false,split:.5};
+var LS={method:'POT',period:0}; // left side in compare mode
 var byId={}; NODES.forEach(function(n){byId[n.id]=n;});
 
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
 function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches;}
+function $(id){return document.getElementById(id);}
 
 var WARM=['#FDEEE6','#F7B79A','#EE7F59','#C24F29','#7A2A12'];
 var COOL=['#E6F0F8','#A9CBE6','#6A9FCF','#1D5C96','#0E3558'];
 function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)];}
 function ramp(st,t){t=Math.max(0,Math.min(1,t));var n=st.length-1,i=Math.min(n-1,Math.floor(t*n)),f=t*n-i,a=hex(st[i]),b=hex(st[i+1]);return 'rgb('+Math.round(a[0]+(b[0]-a[0])*f)+','+Math.round(a[1]+(b[1]-a[1])*f)+','+Math.round(a[2]+(b[2]-a[2])*f)+')';}
 function div(v,lo,hi,warmNeg){if(v==null)return '#9aa';var neg=v<0,t=neg?v/lo:v/hi,w=warmNeg?neg:!neg;return ramp(w?WARM:COOL,0.08+0.92*Math.min(1,Math.abs(t)));}
-var SC={
- tau:{color:function(v){return div(v,-0.3,0.3,false);},title:"Dependence between surge and rain (Kendall's tau)",ticks:['-0.3','-0.15','0','0.15','0.3'],ends:['Extremes avoid each other','Extremes coincide'],bar:function(){return 'linear-gradient(90deg,'+COOL.slice().reverse().join(',')+','+WARM.join(',')+')';},lo:-0.4,hi:0.4,y:function(e){return e[0];},fmt:function(v){return fmtT(v);}},
- jrp:{color:function(v){if(v==null)return '#9aa';return ramp(WARM.slice().reverse(),Math.log10(Math.max(1,v))/3);},title:'Joint return period (years, median of 4 models)',ticks:['1','10','100','1000+'],ends:['More frequent','Rarer'],bar:function(){return 'linear-gradient(90deg,'+WARM.slice().reverse().join(',')+')';},lo:0,hi:3,y:function(e){return e[3]?Math.log10(Math.max(1,Math.min(1000,e[3]))):null;},fmt:function(v){return fmtJ(v)+' yr';}},
- chg:{color:function(v){return div(v,-100,300,true);},title:'Change in joint return period from baseline',ticks:['-100%','-50%','0','+150%','+300%'],ends:['Compound events more frequent','Less frequent'],bar:function(){return 'linear-gradient(90deg,'+WARM.slice().reverse().join(',')+','+COOL.join(',')+')';},lo:-100,hi:300,y:function(e,p){return p?e[5]:null;},fmt:function(v){return fmtC(v);}}
-};
+
+// Outlook classes from change in joint return period (mean of models) and sign agreement
+var CATS=[
+ {k:'much',label:'At least twice as frequent',col:'#A33A1B'},
+ {k:'more',label:'More frequent',col:'#F08A62'},
+ {k:'same',label:'Little change',col:'#E8E2D6'},
+ {k:'less',label:'Less frequent',col:'#5B93C7'},
+ {k:'unc',label:'Models disagree',col:'#A3ADB8'}
+];
+var CI={};CATS.forEach(function(c,i){CI[c.k]=i;});
+function cat(e){if(e[6]<3)return 'unc';var c=e[5];if(c<=-50)return 'much';if(c<=-20)return 'more';if(c>=25)return 'less';return 'same';}
+
 function fmtJ(v){if(v==null)return 'n/a';if(v>=1e4)return 'over 10,000';if(v>=100)return Math.round(v).toLocaleString();if(v>=10)return v.toFixed(0);return v.toFixed(1);}
 function fmtT(v){return v==null?'n/a':(v>0?'+':'')+v.toFixed(2);}
 function fmtC(v){return v==null?'n/a':(v>0?'+':'')+Math.round(v)+'%'+(v>=300?' (cap)':'');}
-function E(n){return n[S.method][S.period];}
-function val(n){var e=E(n);return S.metric==='tau'?e[0]:S.metric==='jrp'?e[3]:(S.period?e[5]:null);}
-function agreeOK(n){var e=E(n);if(S.metric==='tau')return e[2]>=3;if(S.metric==='chg')return e[6]>=3;return true;}
-function shown(n){return !S.agree||S.metric==='jrp'||agreeOK(n);}
+
+var SC={
+ out:{title:'Outlook: how often compound events occur compared with 2006 to 2025',short:'Outlook',color:function(v,e){return CATS[CI[cat(e)]].col;},lo:-100,hi:300,y:function(e,p){return p?e[5]:null;},fmt:function(v,e){return CATS[CI[cat(e)]].label;}},
+ tau:{title:"Dependence between surge and rain (Kendall's tau)",short:'Dependence',color:function(v){return div(v,-0.3,0.3,false);},ticks:['-0.3','-0.15','0','0.15','0.3'],ends:['Extremes avoid each other','Extremes coincide'],bar:function(){return 'linear-gradient(90deg,'+COOL.slice().reverse().join(',')+','+WARM.join(',')+')';},lo:-0.4,hi:0.4,y:function(e){return e[0];},fmt:function(v){return fmtT(v);}},
+ jrp:{title:'Joint return period (years, median of 4 models)',short:'Joint return period',color:function(v){if(v==null)return '#9aa';return ramp(WARM.slice().reverse(),Math.log10(Math.max(1,v))/3);},ticks:['1','10','100','1000+'],ends:['More frequent','Rarer'],bar:function(){return 'linear-gradient(90deg,'+WARM.slice().reverse().join(',')+')';},lo:0,hi:3,y:function(e){return e[3]?Math.log10(Math.max(1,Math.min(1000,e[3]))):null;},fmt:function(v){return fmtJ(v)+' yr';}},
+ chg:{title:'Change in joint return period from 2006 to 2025',short:'Change',color:function(v){return div(v,-100,300,true);},ticks:['-100%','-50%','0','+150%','+300%'],ends:['Compound events more frequent','Less frequent'],bar:function(){return 'linear-gradient(90deg,'+WARM.slice().reverse().join(',')+','+COOL.join(',')+')';},lo:-100,hi:300,y:function(e,p){return p?e[5]:null;},fmt:function(v){return fmtC(v);}}
+};
+function needsFuture(m){return m==='chg'||m==='out';}
+function ent(n,st){return n[st.method][st.period];}
+function valOf(n,st){var e=ent(n,st);return S.metric==='tau'?e[0]:S.metric==='jrp'?e[3]:(st.period?e[5]:null);}
+function agreeOK(n,st){var e=ent(n,st);if(S.metric==='tau')return e[2]>=3;if(needsFuture(S.metric))return e[6]>=3;return true;}
+function shown(n,st){return !S.agree||S.metric==='jrp'||S.metric==='out'||agreeOK(n,st);}
+function colorOf(n,st){var e=ent(n,st);return SC[S.metric].color(valOf(n,st),e);}
+function fmtOf(n,st){var e=ent(n,st);return SC[S.metric].fmt(valOf(n,st),e);}
 
 /* ---------- map ---------- */
-var map=L.map('ccfmap',{zoomSnap:0.25,scrollWheelZoom:false,zoomControl:false,attributionControl:true,minZoom:3,maxZoom:13});
+var map=L.map('ccfmap',{zoomSnap:0.25,scrollWheelZoom:false,zoomControl:false,minZoom:3,maxZoom:13});
 L.control.zoom({position:'topright'}).addTo(map);
-var el=map.getContainer();
-el.addEventListener('click',function(){map.scrollWheelZoom.enable();});
-el.addEventListener('mouseleave',function(){map.scrollWheelZoom.disable();});
+var mel=map.getContainer();
+mel.addEventListener('click',function(){map.scrollWheelZoom.enable();});
+mel.addEventListener('mouseleave',function(){map.scrollWheelZoom.disable();});
 var ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 var EA='Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> and its data partners';
 function lyr(path,opt){return L.tileLayer(ESRI+path+'/MapServer/tile/{z}/{y}/{x}',L.extend({attribution:EA,maxZoom:13},opt||{}));}
 var BASES={
  ocean:function(){return L.layerGroup([lyr('Ocean/World_Ocean_Base',{maxNativeZoom:10}),lyr('Ocean/World_Ocean_Reference',{maxNativeZoom:10})]);},
  sat:function(){return L.layerGroup([lyr('World_Imagery'),lyr('Reference/World_Boundaries_and_Places',{maxNativeZoom:12})]);},
- plain:function(){return isDark()?L.layerGroup([lyr('Canvas/World_Dark_Gray_Base',{maxNativeZoom:13}),lyr('Canvas/World_Dark_Gray_Reference',{maxNativeZoom:13})]):L.layerGroup([lyr('Canvas/World_Light_Gray_Base',{maxNativeZoom:13}),lyr('Canvas/World_Light_Gray_Reference',{maxNativeZoom:13})]);}
+ plain:function(){var d=isDark()?'Dark':'Light';return L.layerGroup([lyr('Canvas/World_'+d+'_Gray_Base',{maxNativeZoom:13}),lyr('Canvas/World_'+d+'_Gray_Reference',{maxNativeZoom:13})]);}
 };
 var baseLayer=null;
 function setBase(k){S.base=k;if(baseLayer)map.removeLayer(baseLayer);baseLayer=BASES[k]().addTo(map);
-  document.querySelectorAll('[data-base]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.base===k?'true':'false');});
-  render();}
+  document.querySelectorAll('[data-base]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.base===k?'true':'false');});render();}
 var bounds=L.latLngBounds(NODES.map(function(n){return [n.lat,n.lon];}));
-function pad(){return {paddingTopLeft:[window.innerWidth>760?350:20,20],paddingBottomRight:[window.innerWidth>760?60:20,100]};}
+function pad(){var w=window.innerWidth>760;return {paddingTopLeft:[w?350:20,20],paddingBottomRight:[w?60:20,100]};}
 function home(){map.fitBounds(bounds,pad());}
 function fitTo(b){map.flyToBounds(b,L.extend({duration:.9},pad()));}
 home();
 
-var renderer=L.canvas({padding:0.3,tolerance:4});
-var markers=NODES.map(function(n){
-  var mk=L.circleMarker([n.lat,n.lon],{renderer:renderer,radius:5,weight:1,color:'#fff',fillOpacity:.95});
-  mk.on('click',function(){select(n,false);});
-  mk.on('mouseover',function(){hover(n);}); mk.on('mouseout',function(){hover(null);});
-  mk.bindTooltip('',{className:'x-tip',direction:'top',offset:[0,-6]});
-  mk.on('tooltipopen',function(){mk.setTooltipContent(tip(n));});
-  mk.addTo(map); mk._n=n; n._mk=mk; return mk;
-});
-var ring=L.circleMarker([0,0],{radius:10,weight:2.5,color:'#0E2233',fill:false,interactive:false});
-var pulse=L.circleMarker([0,0],{radius:10,weight:2.5,color:'#fff',fill:false,interactive:false,className:'x-pulse'});
-var hov=L.circleMarker([0,0],{radius:9,weight:2,color:'#0E2233',fill:false,interactive:false,opacity:0});
+// two panes for swipe compare
+map.createPane('pL').style.zIndex=440; map.createPane('pR').style.zIndex=441;
+var rL=L.canvas({pane:'pL',padding:.3,tolerance:4}), rR=L.canvas({pane:'pR',padding:.3,tolerance:4});
+var tipL=L.tooltip({className:'x-tip',direction:'top',offset:[0,-6]});
+function sideOf(n){var x=map.latLngToContainerPoint([n.lat,n.lon]).x;return x<map.getSize().x*S.split?'L':'R';}
+function mkLayer(renderer,side){
+  return NODES.map(function(n){
+    var mk=L.circleMarker([n.lat,n.lon],{renderer:renderer,pane:side==='L'?'pL':'pR',radius:5,weight:1,color:'#fff',fillOpacity:.95,interactive:side==='R'});
+    mk._n=n;mk._side=side;
+    if(side==='R'){
+      mk.on('mouseover',function(){var sd=S.cmp?sideOf(n):'R';hover(n);tipL.setLatLng([n.lat,n.lon]).setContent(tip(n,sd==='L'?LS:S,sd)).openOn(map);});
+      mk.on('mouseout',function(){hover(null);map.closeTooltip(tipL);});
+      mk.on('click',function(){select(n,false);});
+    }
+    mk.addTo(map);return mk;});
+}
+var MR=mkLayer(rR,'R'), ML=mkLayer(rL,'L');
+var ring=L.circleMarker([0,0],{radius:10,weight:2.5,color:'#0E2233',fill:false,interactive:false,pane:'markerPane'});
+var pulse=L.circleMarker([0,0],{radius:10,weight:2.5,color:'#fff',fill:false,interactive:false,className:'x-pulse',pane:'markerPane'});
+var hov=L.circleMarker([0,0],{radius:9,weight:2,color:'#0E2233',fill:false,interactive:false,opacity:0,pane:'markerPane'});
 
-function tip(n){var v=val(n),e=E(n);
-  var s='<b>'+n.z+'</b> · site '+n.id+'<br>'+n.lat.toFixed(2)+'°N, '+Math.abs(n.lon).toFixed(2)+'°W<br>';
-  s+=SC[S.metric].title.split(' (')[0]+': <b>'+SC[S.metric].fmt(v)+'</b>';
-  if(S.metric==='tau')s+='<br>'+e[2]+' of 4 models share this sign';
-  if(S.metric==='chg')s+='<br>'+e[6]+' of 4 models share this sign';
+function tip(n,st,side){var e=ent(n,st);
+  var s=(S.cmp?'<span style="font-size:.68rem;color:var(--muted)">'+(side==='L'?'LEFT':'RIGHT')+': '+METHODS[st.method]+', '+PERIODS[st.period]+'</span><br>':'')+'<b>'+n.z+'</b> · site '+n.id+'<br>';
+  if(S.metric==='out'){s+='Outlook: <b>'+CATS[CI[cat(e)]].label+'</b><br>Change in joint return period: '+fmtC(e[5])+'<br>'+e[6]+' of 4 models share the direction';}
+  else{s+=SC[S.metric].short+': <b>'+fmtOf(n,st)+'</b>';if(S.metric==='tau')s+='<br>'+e[2]+' of 4 models share this sign';if(S.metric==='chg')s+='<br>'+e[6]+' of 4 models share this sign';}
   return s;}
 
+function styleLayer(arr,st){var sat=S.base==='sat';
+  arr.forEach(function(mk){var n=mk._n,ok=shown(n,st),strong=S.metric==='out'?cat(ent(n,st))!=='unc':(S.metric!=='jrp'&&agreeOK(n,st));
+    mk.setStyle({fillColor:colorOf(n,st),fillOpacity:ok?.95:.15,opacity:ok?1:.2,color:sat?'#111':'#fff',weight:ok?1:.5,radius:ok?(strong?5.5:4.3):3.5});});
+  arr.forEach(function(mk){if(shown(mk._n,st))mk.bringToFront();});}
+
+function clip(){
+  var paneL=map.getPane('pL'),paneR=map.getPane('pR');
+  if(!S.cmp){paneL.style.display='none';paneR.style.clip='';return;}
+  paneL.style.display='';
+  var sz=map.getSize(),nw=map.containerPointToLayerPoint([0,0]),se=map.containerPointToLayerPoint(sz),cx=map.containerPointToLayerPoint([sz.x*S.split,0]).x;
+  paneL.style.clip='rect('+[nw.y,cx,se.y,nw.x].join('px,')+'px)';
+  paneR.style.clip='rect('+[nw.y,se.x,se.y,cx].join('px,')+'px)';
+  $('divider').style.left=(S.split*100)+'%';
+}
+map.on('move zoom resize viewreset zoomend moveend',clip);
+
 function render(){
-  var sc=SC[S.metric], sat=S.base==='sat';
-  markers.forEach(function(mk){var n=mk._n,ok=shown(n);
-    mk.setStyle({fillColor:sc.color(val(n)),fillOpacity:ok?.95:.15,opacity:ok?1:.2,color:sat?'#111':'#fff',weight:ok?1:.5,radius:ok?(S.metric!=='jrp'&&agreeOK(n)?5.5:4.5):3.5});
-  });
-  markers.forEach(function(mk){if(shown(mk._n))mk.bringToFront();});
-  if(S.sel){ring.setLatLng([S.sel.lat,S.sel.lon]).addTo(map);pulse.setLatLng([S.sel.lat,S.sel.lon]).addTo(map);ring.setStyle({color:sat?'#fff':'#0E2233'});ring.bringToFront();}
-  legend();timeline();table();explain();profile();mini();
+  if(needsFuture(S.metric)&&S.period===0)S.period=3;
+  if(S.cmp&&needsFuture(S.metric)&&LS.period===0)LS.period=1;
+  styleLayer(MR,S); if(S.cmp)styleLayer(ML,LS);
+  clip();
+  var sat=S.base==='sat';
+  if(S.sel){ring.setLatLng([S.sel.lat,S.sel.lon]).addTo(map);pulse.setLatLng([S.sel.lat,S.sel.lon]).addTo(map);ring.setStyle({color:sat?'#fff':'#0E2233'});}
+  legend();timeline();table();explain();profile();mini();syncCmp();
   if(S.sel)detail(S.sel);
   syncSegs();writeHash();
 }
 
-function legend(){var sc=SC[S.metric];
-  document.getElementById('legend').innerHTML='<b>'+sc.title+'</b><div class="bar" style="background:'+sc.bar()+'"></div><div class="ticks">'+sc.ticks.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><div class="ends"><span>'+sc.ends[0]+'</span><span>'+sc.ends[1]+'</span></div>';}
-function mini(){document.getElementById('mini').textContent=SC[S.metric].title.split(' (')[0]+' · '+METHODS[S.method]+' · '+PERIODS[S.period];}
+function legend(){var sc=SC[S.metric],el=$('legend');
+  if(S.metric==='out'){el.innerHTML='<b>'+sc.title+'</b><div class="x-cats">'+CATS.map(function(c){return '<div><i style="background:'+c.col+'"></i>'+c.label+'</div>';}).join('')+'</div><div class="ends" style="margin-top:6px"><span>At least 3 of 4 models must agree on the direction, otherwise grey.</span></div>';return;}
+  el.innerHTML='<b>'+sc.title+'</b><div class="bar" style="background:'+sc.bar()+'"></div><div class="ticks">'+sc.ticks.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><div class="ends"><span>'+sc.ends[0]+'</span><span>'+sc.ends[1]+'</span></div>';}
+function mini(){$('mini').textContent=SC[S.metric].short+' · '+METHODS[S.method]+' · '+PERIODS[S.period];}
 
 function timeline(){
-  var stops=document.querySelectorAll('.x-stop');
-  stops.forEach(function(b){var p=+b.dataset.p;b.setAttribute('aria-pressed',p===S.period?'true':'false');b.classList.toggle('done',p<S.period);b.disabled=(S.metric==='chg'&&p===0);});
-  var lo=S.metric==='chg'?1:0;
-  document.getElementById('fill').style.width=(75*(S.period/3))+'%';
-  document.getElementById('pnote').textContent=S.metric==='chg'?'Change is measured from the baseline':'';
+  document.querySelectorAll('.x-stop').forEach(function(b){var p=+b.dataset.p;b.setAttribute('aria-pressed',p===S.period?'true':'false');b.classList.toggle('done',p<S.period);b.disabled=(needsFuture(S.metric)&&p===0);});
+  $('fill').style.width=(75*(S.period/3))+'%';
+  $('pnote').textContent=needsFuture(S.metric)?'Compared with 2006 to 2025':'';
 }
 
 /* ---------- regional table ---------- */
 function median(a){a=a.filter(function(x){return x!=null&&isFinite(x);}).sort(function(x,y){return x-y;});if(!a.length)return null;var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
 function pct(a,b){return b?Math.round(100*a/b)+'%':'n/a';}
+function bar(es){ // stacked outlook bar
+  var c=[0,0,0,0,0];es.forEach(function(e){c[CI[cat(e)]]++;});var t=es.length;
+  return '<div style="display:flex;height:12px;border-radius:3px;overflow:hidden;min-width:140px" title="'+CATS.map(function(k,i){return k.label+': '+c[i];}).join(', ')+'">'+c.map(function(v,i){return v?'<span style="width:'+(100*v/t)+'%;background:'+CATS[i].col+'"></span>':'';}).join('')+'</div>';}
 function table(){var m=S.method,p=S.period;
-  document.getElementById('zt-title').textContent='Regional summary: '+METHODS[m].toLowerCase()+', '+PERIODS[p];
-  var h='<thead><tr><th>Region</th><th>Sites</th><th>Median tau</th><th>Positive tau, 3+ models agree</th><th>Median joint return period</th>'+(p?'<th>Median change</th><th>More frequent, 3+ models agree</th>':'')+'</tr></thead><tbody>';
+  $('zt-title').textContent='Regional summary: '+METHODS[m].toLowerCase()+', '+PERIODS[p];
+  var h='<thead><tr><th>Region</th><th>Sites</th><th>Median tau</th><th>Positive tau, 3+ models agree</th><th>Median joint return period</th>'+(p?'<th>Median change</th><th>Outlook mix</th>':'')+'</tr></thead><tbody>';
   ZONES.concat(['All']).forEach(function(z){var ns=NODES.filter(function(n){return z==='All'||n.z===z;}),es=ns.map(function(n){return n[m][p];});
     h+='<tr data-z="'+z+'"'+(z==='All'?' style="font-weight:600"':'')+'><td>'+(z==='All'?'All sites':z)+'</td><td>'+ns.length+'</td><td>'+fmtT(median(es.map(function(e){return e[0];})))+'</td><td>'+pct(es.filter(function(e){return e[0]>0&&e[2]>=3;}).length,ns.length)+'</td><td>'+fmtJ(median(es.map(function(e){return e[3];})))+' yr</td>';
-    if(p)h+='<td>'+fmtC(median(es.map(function(e){return e[5];})))+'</td><td>'+pct(es.filter(function(e){return e[5]<0&&e[6]>=3;}).length,ns.length)+'</td>';
+    if(p)h+='<td>'+fmtC(median(es.map(function(e){return e[5];})))+'</td><td>'+bar(es)+'</td>';
     h+='</tr>';});
-  var t=document.getElementById('ztable');t.innerHTML=h+'</tbody>';
-  t.querySelectorAll('tbody tr').forEach(function(tr){tr.addEventListener('click',function(){var z=tr.dataset.z;if(z==='All')home();else fitTo(ZB[z]);document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'});});});
+  var t=$('ztable');t.innerHTML=h+'</tbody>';
+  t.querySelectorAll('tbody tr').forEach(function(tr){tr.addEventListener('click',function(){var z=tr.dataset.z;if(z==='All')home();else fitTo(ZB[z]);$('mapbox').scrollIntoView({behavior:'smooth',block:'center'});});});
 }
 
 function explain(){
-  var t={tau:'Each dot is a coastal model site. Warm colours mark places where extreme surge and extreme rain tend to arrive together; cool colours mark places where they tend not to. Larger dots: at least 3 of 4 models agree on the sign.',
+  var t={out:'Each dot answers one question: by the chosen period, do compound events (surge and rain both extreme together) happen more or less often than in 2006 to 2025? Grey dots are sites where the four climate models do not agree on the direction.',
+    tau:'Each dot is a coastal model site. Warm colours mark places where extreme surge and extreme rain tend to arrive together; cool colours mark places where they tend not to. Larger dots: at least 3 of 4 models agree on the sign.',
     jrp:'Each dot shows how many years, on average, separate compound events in which surge and rain both exceed their own 98th percentile. Darker, warmer dots mean compound events are more common.',
     chg:'Each dot shows the percent change in the joint return period from 2006 to 2025. Warm dots: compound flooding becomes more frequent. Cool dots: it becomes rarer. Larger dots: at least 3 of 4 models agree on the direction.'}[S.metric];
   var m={BMsurge:' Events start from the largest daily surge each year, paired with the largest rain within one day either side.',BMprecip:' Events start from the largest daily rain each year, paired with the largest surge within one day either side.',POT:' Events are surge and rain peaks above their 95th percentiles that fall within 3 days of each other, so a year can hold several.'}[S.method];
-  document.getElementById('explain').textContent=t+m+' Press play on the timeline to watch the change through the century.';
+  $('explain').textContent=t+m+(S.cmp?' Drag the white handle to swipe between the two sides.':' Press play on the timeline to watch the change through the century, or use Compare to swipe between two settings.');
 }
 
 /* ---------- latitude profile ---------- */
@@ -385,39 +519,35 @@ function profile(){
   var ticks=S.metric==='tau'?[-0.4,-0.2,0,0.2,0.4]:S.metric==='jrp'?[0,1,2,3]:[-100,0,100,200,300];
   var tl=function(v){return S.metric==='tau'?v.toFixed(1):S.metric==='jrp'?['1','10','100','1000+'][v]+' yr':(v>0?'+':'')+v+'%';};
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Values at every site by latitude" id="pfsvg">';
-  var zb=[[35,42,'West'],[42,48,'Northwest'],[48,54.5,'British Columbia'],[54.5,61,'Alaska']];
-  zb.forEach(function(z,i){s+='<rect x="'+px(z[0])+'" y="'+PF.pt+'" width="'+(px(z[1])-px(z[0]))+'" height="'+ih+'" fill="'+(i%2?css('--band'):'transparent')+'"/><text x="'+((px(z[0])+px(z[1]))/2)+'" y="'+(PF.pt+11)+'" text-anchor="middle" style="font-size:10.5px;letter-spacing:.06em">'+z[2].toUpperCase()+'</text>';});
+  [[35,42,'West'],[42,48,'Northwest'],[48,54.5,'British Columbia'],[54.5,61,'Alaska']].forEach(function(z,i){s+='<rect x="'+px(z[0])+'" y="'+PF.pt+'" width="'+(px(z[1])-px(z[0]))+'" height="'+ih+'" fill="'+(i%2?css('--band'):'transparent')+'"/><text x="'+((px(z[0])+px(z[1]))/2)+'" y="'+(PF.pt+11)+'" text-anchor="middle" style="font-size:10.5px;letter-spacing:.06em">'+z[2].toUpperCase()+'</text>';});
+  if(needsFuture(S.metric)){s+='<rect x="'+PF.pl+'" y="'+py(-20)+'" width="'+(W-PF.pl-PF.pr)+'" height="'+(py(-100)-py(-20))+'" fill="#C24F29" opacity=".06"/><text x="'+(W-PF.pr-4)+'" y="'+(py(-100)-5)+'" text-anchor="end" style="fill:#A33A1B">MORE FREQUENT</text><text x="'+(W-PF.pr-4)+'" y="'+(py(300)+22)+'" text-anchor="end" style="fill:#1D5C96">LESS FREQUENT</text>';}
   ticks.forEach(function(t){s+='<line x1="'+PF.pl+'" x2="'+(W-PF.pr)+'" y1="'+py(t)+'" y2="'+py(t)+'" stroke="'+css('--line')+'" stroke-width="'+((t===0&&S.metric!=='jrp')?1.5:.7)+'"/><text x="'+(PF.pl-6)+'" y="'+(py(t)+3)+'" text-anchor="end">'+tl(t)+'</text>';});
   for(var lat=36;lat<=60;lat+=4)s+='<text x="'+px(lat)+'" y="'+(H-10)+'" text-anchor="middle">'+lat+'°N</text>';
-  // dots
   var pts=[];
-  NODES.forEach(function(n){var e=E(n),v=sc.y(e,S.period);if(v==null)return;var ok=shown(n);pts.push([px(n.lat),py(v),n]);
-    s+='<circle cx="'+px(n.lat).toFixed(1)+'" cy="'+py(v).toFixed(1)+'" r="'+(ok?3.2:2.2)+'" fill="'+sc.color(val(n))+'" opacity="'+(ok?.95:.18)+'" stroke="'+css('--surface')+'" stroke-width=".5"/>';});
-  // rolling median line
+  NODES.forEach(function(n){var e=ent(n,S),v=sc.y(e,S.period);if(v==null)return;var ok=shown(n,S);pts.push([px(n.lat),py(v),n]);
+    s+='<circle cx="'+px(n.lat).toFixed(1)+'" cy="'+py(v).toFixed(1)+'" r="'+(ok?3.2:2.2)+'" fill="'+colorOf(n,S)+'" opacity="'+(ok?.95:.18)+'" stroke="'+(S.metric==='out'?'rgba(0,0,0,.25)':css('--surface'))+'" stroke-width=".5"/>';});
   var sorted=pts.slice().sort(function(a,b){return a[0]-b[0];}),line=[];
   for(var i=0;i<sorted.length;i+=6){var w=sorted.slice(Math.max(0,i-12),i+13).map(function(q){return q[1];}).sort(function(a,b){return a-b;});line.push(sorted[i][0].toFixed(1)+','+w[w.length>>1].toFixed(1));}
-  s+='<polyline points="'+line.join(' ')+'" fill="none" stroke="'+css('--ink')+'" stroke-width="1.6" opacity=".55"/>';
-  s+='<g id="pfmark"></g></svg>';
-  var box=document.getElementById('profile');box.innerHTML=s;PF.pts=pts;
-  document.getElementById('pf-title').textContent='Along the coast: '+SC[S.metric].title.split(' (')[0].toLowerCase()+', '+METHODS[S.method].toLowerCase()+', '+PERIODS[S.period];
-  var svg=document.getElementById('pfsvg');
-  function nearest(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height,b=null,bd=1e9;
-    PF.pts.forEach(function(q){var d=(q[0]-x)*(q[0]-x)+(q[1]-y)*(q[1]-y)*.25;if(d<bd){bd=d;b=q;}});return bd<900?b:null;}
+  s+='<polyline points="'+line.join(' ')+'" fill="none" stroke="'+css('--ink')+'" stroke-width="1.6" opacity=".55"/><g id="pfmark" style="pointer-events:none"></g></svg>';
+  $('profile').innerHTML=s;PF.pts=pts;
+  $('pf-title').textContent='Along the coast: '+(S.metric==='out'?'change in joint return period, coloured by outlook':SC[S.metric].short.toLowerCase())+', '+METHODS[S.method].toLowerCase()+', '+PERIODS[S.period];
+  var svg=$('pfsvg');
+  function nearest(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height,b=null,bd=1e9;PF.pts.forEach(function(q){var d=(q[0]-x)*(q[0]-x)+(q[1]-y)*(q[1]-y)*.25;if(d<bd){bd=d;b=q;}});return bd<900?b:null;}
   svg.addEventListener('mousemove',function(ev){var q=nearest(ev);hover(q?q[2]:null);});
   svg.addEventListener('mouseleave',function(){hover(null);});
   svg.addEventListener('click',function(ev){var q=nearest(ev);if(q)select(q[2],true);});
   markProfile();
 }
-function markProfile(){var g=document.getElementById('pfmark');if(!g)return;var s='';
+function markProfile(){var g=$('pfmark');if(!g)return;var s='';
   [[S.sel,css('--ink'),7],[HOV,css('--depth'),6]].forEach(function(a){var n=a[0];if(!n)return;var q=PF.pts.find(function(p){return p[2]===n;});if(!q)return;
     s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+a[2]+'" fill="none" stroke="'+a[1]+'" stroke-width="2"/><line x1="'+q[0]+'" x2="'+q[0]+'" y1="'+PF.pt+'" y2="'+(PF.H-PF.pb)+'" stroke="'+a[1]+'" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>';});
   g.innerHTML=s;}
 var HOV=null;
-function hover(n){HOV=n;if(n){hov.setLatLng([n.lat,n.lon]).addTo(map);hov.setStyle({opacity:1,color:S.base==='sat'?'#fff':'#0E2233'});}else{hov.setStyle({opacity:0});}markProfile();}
+function hover(n){HOV=n;if(n){hov.setLatLng([n.lat,n.lon]).addTo(map);hov.setStyle({opacity:1,color:S.base==='sat'?'#fff':'#0E2233'});}else hov.setStyle({opacity:0});markProfile();}
 
 /* ---------- site detail ---------- */
 function chartSVG(n){
-  var W=300,H=170,pl=40,pr=20,pt=12,pb=24,iw=W-pl-pr,ih=H-pt-pb,metric=S.metric,ms=['BMsurge','BMprecip','POT'];
+  var W=300,H=170,pl=40,pr=20,pt=12,pb=24,iw=W-pl-pr,ih=H-pt-pb,metric=S.metric==='out'?'chg':S.metric,ms=['BMsurge','BMprecip','POT'];
   var get=function(e,p){return metric==='tau'?e[0]:metric==='jrp'?(e[3]?Math.log10(Math.max(.5,e[3])):null):(p?e[5]:0);};
   var lo,hi,ticks,lab;
   if(metric==='tau'){lo=-.4;hi=.4;ticks=[-.4,-.2,0,.2,.4];lab=function(v){return v.toFixed(1);};}
@@ -432,68 +562,105 @@ function chartSVG(n){
     s+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(m===S.method?2.6:1.4)+'" opacity="'+(m===S.method?1:.55)+'" points="'+pts.map(function(q){return q[0]+','+q[1];}).join(' ')+'"/>';
     pts.forEach(function(q){var ag=metric==='tau'?q[2][2]:metric==='chg'?(q[3]?q[2][6]:4):4;s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(m===S.method?3.6:2.6)+'" fill="'+(ag>=3?c:css('--surface'))+'" stroke="'+c+'" stroke-width="1.5"/>';});});
   return s+'</svg>';}
-function plain(n){ // one sentence in plain language
-  var b=n[S.method][0],f=n[S.method][3],r;
-  if(!b[3]||!f[3])return '';
-  var ratio=b[3]/f[3];
-  if(f[6]<3)r='The four models do not agree on the direction of change here by 2080 to 2099.';
-  else if(ratio>=1.25)r='By 2080 to 2099, compound events here become about '+(ratio>=10?'more than 10':ratio.toFixed(1))+' times as frequent ('+fmtJ(b[3])+' to '+fmtJ(f[3])+' years between events), and at least 3 of 4 models agree on the direction.';
-  else if(ratio<=0.8)r='By 2080 to 2099, compound events here become rarer ('+fmtJ(b[3])+' to '+fmtJ(f[3])+' years between events), and at least 3 of 4 models agree on the direction.';
-  else r='By 2080 to 2099, the joint return period here changes little ('+fmtJ(b[3])+' to '+fmtJ(f[3])+' years).';
-  return r;}
+
+// Angles view (after Radfar et al. 2025): theta = arccos(r), r estimated from Kendall's tau as sin(pi*tau/2)
+function theta(t){var r=Math.sin(Math.PI*Math.max(-1,Math.min(1,t))/2);return Math.acos(r)*180/Math.PI;}
+function anglesSVG(n){
+  var e=n[S.method],W=300,H=168,cx=150,cy=140,R=118;
+  var cols=['#9DB4C8','#6A9FCF','#1D5C96','#0E2233'];
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Angle between surge and rain across the four periods">';
+  s+='<path d="M'+(cx-R)+' '+cy+' A'+R+' '+R+' 0 0 1 '+(cx+R)+' '+cy+'" fill="none" stroke="'+css('--line')+'" stroke-width="1"/>';
+  [0,45,90,135,180].forEach(function(a){var r=a*Math.PI/180;s+='<line x1="'+(cx+(R-4)*Math.cos(r))+'" y1="'+(cy-(R-4)*Math.sin(r))+'" x2="'+(cx+(R+4)*Math.cos(r))+'" y2="'+(cy-(R+4)*Math.sin(r))+'" stroke="'+css('--muted')+'" stroke-width="1"/><text x="'+(cx+(R+15)*Math.cos(r))+'" y="'+(cy-(R+15)*Math.sin(r)+3)+'" text-anchor="middle">'+a+'°</text>';});
+  // surge vector along 0 deg
+  s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R)+'" y2="'+cy+'" stroke="'+css('--depth')+'" stroke-width="3"/><text x="'+(cx+R-2)+'" y="'+(cy+14)+'" text-anchor="end" style="fill:'+css('--depth')+';font-weight:600">SURGE</text>';
+  e.forEach(function(q,i){var a=theta(q[0])*Math.PI/180,x2=cx+R*.92*Math.cos(a),y2=cy-R*.92*Math.sin(a),last=i===3,sel=i===S.period;
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+cols[i]+'" stroke-width="'+(sel?3.2:1.8)+'" stroke-linecap="round" opacity="'+(sel?1:.75)+'"/><circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="'+(sel?4.5:3)+'" fill="'+cols[i]+'"/>';});
+  var a0=theta(e[0][0]),a3=theta(e[3][0]);
+  var as=theta(e[S.period][0])*Math.PI/180;s+='<text x="'+(cx+R*.55*Math.cos(as)+(Math.cos(as)>=0?-8:8))+'" y="'+(cy-R*.55*Math.sin(as))+'" text-anchor="'+(Math.cos(as)>=0?'end':'start')+'" style="font-weight:600;fill:'+css('--ink')+'">RAIN</text>';
+  s+='</svg>';
+  var trend=Math.abs(a3-a0)<3?'stays about the same':(a3<a0?'narrows':'widens');
+  var keys=PSHORT.map(function(p,i){return '<span><i style="background:'+cols[i]+'"></i>'+p+' '+Math.round(theta(e[i][0]))+'°</span>';}).join('');
+  return {svg:s,keys:keys,text:'The angle between surge and rain '+trend+' from '+Math.round(a0)+'° in 2006 to 2025 to '+Math.round(a3)+'° by 2080 to 2099. '+(a3<a0-3?'The two drivers become more closely linked.':a3>a0+3?'The two drivers become less closely linked.':'')};
+}
+function plain(n){var b=n[S.method][0],f=n[S.method][3];if(!b[3]||!f[3])return '';var ratio=b[3]/f[3];
+  if(f[6]<3)return 'By 2080 to 2099 the four models do not agree on whether compound events here become more or less frequent.';
+  if(ratio>=1.25)return 'By 2080 to 2099, compound events here become about '+(ratio>=10?'more than 10':ratio.toFixed(1))+' times as frequent: from about one every '+fmtJ(b[3])+' years to one every '+fmtJ(f[3])+' years.';
+  if(ratio<=0.8)return 'By 2080 to 2099, compound events here become rarer: from about one every '+fmtJ(b[3])+' years to one every '+fmtJ(f[3])+' years.';
+  return 'By 2080 to 2099, compound events here occur about as often as today (about one every '+fmtJ(b[3])+' to '+fmtJ(f[3])+' years).';}
 function detail(n){
-  var el=document.getElementById('detail'),e=n[S.method],v=val(n);
+  var el=$('detail'),e=n[S.method],pp=S.period||3,c=CATS[CI[cat(e[pp])]],ang=anglesSVG(n);
   var rows=PERIODS.map(function(p,i){var q=e[i];return '<tr'+(i===S.period?' class="sel"':'')+'><td>'+PSHORT[i]+'</td><td>'+fmtT(q[0])+' <span class="muted">('+q[2]+'/4)</span></td><td>'+fmtJ(q[3])+'</td><td>'+(i?fmtC(q[5])+' <span class="muted">('+q[6]+'/4)</span>':'n/a')+'</td></tr>';}).join('');
   var ml=S.metric==='tau'?'Dependence (tau)':S.metric==='jrp'?'Joint return period (years, log scale)':'Change in joint return period';
-  el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h3>'+n.z+', site '+n.id+'</h3><span class="sub">'+n.lat.toFixed(3)+'°N, '+Math.abs(n.lon).toFixed(3)+'°W</span></div><button class="x-ib" type="button" id="clr" aria-label="Clear selection">✕</button></div>'+
-   '<div><span class="sub">'+METHODS[S.method]+', '+PERIODS[S.period]+'</span><div class="x-big">'+SC[S.metric].fmt(v)+'</div></div>'+
+  el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h3>'+n.z+', site '+n.id+'</h3><span class="sub">'+n.lat.toFixed(3)+'°N, '+Math.abs(n.lon).toFixed(3)+'°W · '+METHODS[S.method]+'</span></div><button class="x-ib" type="button" id="clr" aria-label="Clear selection">✕</button></div>'+
+   '<div><span class="sub">Outlook for '+PERIODS[pp]+'</span><div style="margin-top:4px"><span class="x-chip"><i style="background:'+c.col+'"></i>'+c.label+'</span></div></div>'+
    '<p>'+plain(n)+'</p>'+
+   '<div class="x-ang"><p style="margin-bottom:2px"><b style="color:var(--ink)">How closely surge and rain move together</b></p>'+ang.svg+'<div class="x-keys">'+ang.keys+'</div><p style="margin-top:6px">'+ang.text+' A narrower angle means the two drivers are more likely to peak together; 90° means unrelated.</p></div>'+
    '<div class="x-chart"><p style="margin-bottom:4px"><b style="color:var(--ink)">'+ml+'</b>, all three event definitions</p>'+chartSVG(n)+'</div>'+
    '<div class="x-keys"><span><i style="background:var(--depth)"></i>Max surge</span><span><i style="background:var(--signal)"></i>Max rain</span><span><i style="background:var(--slate)"></i>Peaks over threshold</span></div>'+
    '<p>Filled points: at least 3 of 4 models agree on the sign. Hollow points: models disagree.</p>'+
    '<div class="x-scroll"><table class="x-t"><thead><tr><th>Period</th><th>Tau (agree)</th><th>Joint RP (yr)</th><th>Change (agree)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
    '<div class="x-actions"><button class="x-ib" type="button" id="zoomto">Zoom to site</button><button class="x-ib" type="button" id="share">Copy link to this view</button></div>';
-  document.getElementById('clr').onclick=function(){S.sel=null;map.removeLayer(ring);map.removeLayer(pulse);document.getElementById('detail').innerHTML='<h3>Pick a site</h3><p>Click any dot on the map or the latitude chart, or search for a place.</p>';render();};
-  document.getElementById('zoomto').onclick=function(){map.flyTo([n.lat,n.lon],9,{duration:.8});};
-  document.getElementById('share').onclick=function(ev){var b=ev.target;writeHash();var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copied';},function(){b.textContent='Copy from the address bar';});setTimeout(function(){b.textContent='Copy link to this view';},2200);};
+  $('clr').onclick=function(){S.sel=null;map.removeLayer(ring);map.removeLayer(pulse);$('detail').innerHTML='<h3>Pick a site</h3><p>Click any dot on the map or the latitude chart, or search for a place.</p>';render();};
+  $('zoomto').onclick=function(){map.flyTo([n.lat,n.lon],9,{duration:.8});};
+  $('share').onclick=function(ev){var b=ev.target;writeHash();(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(function(){b.textContent='Link copied';},function(){b.textContent='Copy from the address bar';});setTimeout(function(){b.textContent='Copy link to this view';},2200);};
 }
 function select(n,fly){S.sel=n;if(fly&&!map.getBounds().pad(-.15).contains([n.lat,n.lon]))map.flyTo([n.lat,n.lon],Math.max(map.getZoom(),6),{duration:.8});render();
-  if(window.innerWidth<1020)document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'});}
+  if(window.innerWidth<1020)$('detail').scrollIntoView({behavior:'smooth',block:'nearest'});}
 
 /* ---------- controls ---------- */
 function syncSegs(){[['s-metric','metric'],['s-method','method']].forEach(function(a){document.querySelectorAll('#'+a[0]+' button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S[a[1]]?'true':'false');});});
-  var ag=document.getElementById('agree');ag.checked=S.agree;ag.disabled=S.metric==='jrp';ag.parentNode.style.opacity=ag.disabled?.45:1;}
-function setMetric(m){S.metric=m;if(m==='chg'&&S.period===0)S.period=3;}
-document.querySelectorAll('#s-metric button').forEach(function(b){b.onclick=function(){stop();setMetric(b.dataset.v);clearStory();render();};});
+  var ag=$('agree');ag.checked=S.agree;ag.disabled=S.metric==='jrp'||S.metric==='out';ag.parentNode.style.opacity=ag.disabled?.45:1;}
+function syncCmp(){$('mapbox').classList.toggle('x-cmp',S.cmp);$('cmp').setAttribute('aria-pressed',S.cmp?'true':'false');
+  $('lMethod').value=LS.method;$('lPeriod').value=String(LS.period);$('lMetric').value=S.metric;$('rMethod').value=S.method;
+  [].forEach.call($('lPeriod').options,function(o){o.disabled=needsFuture(S.metric)&&o.value==='0';});}
+document.querySelectorAll('#s-metric button').forEach(function(b){b.onclick=function(){stop();S.metric=b.dataset.v;clearStory();render();};});
 document.querySelectorAll('#s-method button').forEach(function(b){b.onclick=function(){S.method=b.dataset.v;clearStory();render();};});
-document.getElementById('agree').onchange=function(e){S.agree=e.target.checked;clearStory();render();};
+$('agree').onchange=function(e){S.agree=e.target.checked;clearStory();render();};
 document.querySelectorAll('.x-stop').forEach(function(b){b.onclick=function(){if(b.disabled)return;stop();S.period=+b.dataset.p;render();};});
 document.querySelectorAll('[data-base]').forEach(function(b){b.onclick=function(){setBase(b.dataset.base);};});
-document.getElementById('collapse').onclick=function(){var c=document.getElementById('ctrl'),m=c.classList.toggle('min');this.textContent=m?'Show':'Hide';this.setAttribute('aria-expanded',m?'false':'true');};
-document.getElementById('fs').onclick=function(){var b=document.getElementById('mapbox');if(document.fullscreenElement)document.exitFullscreen();else if(b.requestFullscreen)b.requestFullscreen();};
-document.addEventListener('fullscreenchange',function(){setTimeout(function(){map.invalidateSize();},120);});
+$('collapse').onclick=function(){var c=$('ctrl'),m=c.classList.toggle('min');this.textContent=m?'Show':'Hide';this.setAttribute('aria-expanded',m?'false':'true');};
+$('fs').onclick=function(){var b=$('mapbox');if(document.fullscreenElement)document.exitFullscreen();else if(b.requestFullscreen)b.requestFullscreen();};
+document.addEventListener('fullscreenchange',function(){setTimeout(function(){map.invalidateSize();clip();},120);});
+
+// compare
+function setCmp(on){S.cmp=on;if(on){if(LS.method===S.method&&LS.period===S.period){LS.period=needsFuture(S.metric)?1:0;if(LS.period===S.period)LS.period=S.period===1?3:1;}}render();}
+$('cmp').onclick=function(){stop();setCmp(!S.cmp);};
+$('cmpOff').onclick=function(){setCmp(false);};
+$('lMethod').onchange=function(){LS.method=this.value;render();};
+$('lPeriod').onchange=function(){LS.period=+this.value;render();};
+$('lMetric').onchange=function(){S.metric=this.value;render();};
+$('rMethod').onchange=function(){S.method=this.value;render();};
+(function(){var h=$('handle'),drag=false;
+  function mv(ev){if(!drag)return;var r=mel.getBoundingClientRect(),x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;S.split=Math.max(.05,Math.min(.95,x/r.width));clip();ev.preventDefault();}
+  h.addEventListener('pointerdown',function(ev){drag=true;map.dragging.disable();h.setPointerCapture(ev.pointerId);});
+  h.addEventListener('pointermove',mv);
+  h.addEventListener('pointerup',function(){drag=false;map.dragging.enable();writeHash();});
+  h.addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){S.split=Math.max(.05,Math.min(.95,S.split+(ev.key==='ArrowLeft'?-.05:.05)));clip();ev.preventDefault();}});
+})();
 
 // play
 var timer=null;
-function stop(){if(timer){clearInterval(timer);timer=null;}document.getElementById('playico').innerHTML='<path d="M4 2.5v11l9.5-5.5z"/>';document.getElementById('play').setAttribute('aria-label','Play through the periods');}
-document.getElementById('play').onclick=function(){
-  if(timer){stop();return;}
-  var lo=S.metric==='chg'?1:0;
-  if(S.period>=3)S.period=lo; render();
-  document.getElementById('playico').innerHTML='<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/>';this.setAttribute('aria-label','Pause');
-  timer=setInterval(function(){if(S.period>=3){stop();return;}S.period++;render();},1500);
-};
+function stop(){if(timer){clearInterval(timer);timer=null;}$('playico').innerHTML='<path d="M4 2.5v11l9.5-5.5z"/>';$('play').setAttribute('aria-label','Play through the periods');}
+$('play').onclick=function(){if(timer){stop();return;}var lo=needsFuture(S.metric)?1:0;if(S.period>=3)S.period=lo;render();
+  $('playico').innerHTML='<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/>';this.setAttribute('aria-label','Pause');
+  timer=setInterval(function(){if(S.period>=3){stop();return;}S.period++;render();},1500);};
 
 // stories
 function clearStory(){document.querySelectorAll('.x-story').forEach(function(b){b.setAttribute('aria-pressed','false');});}
-document.querySelectorAll('.x-story').forEach(function(b){b.onclick=function(){stop();var st=STORIES[+b.dataset.story];S.metric=st.metric;S.method=st.method;S.period=st.period;S.agree=st.agree;
-  clearStory();b.setAttribute('aria-pressed','true');render();if(st.fit)fitTo(st.fit);else home();
-  document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'});};});
+document.querySelectorAll('.x-story').forEach(function(b){b.onclick=function(){stop();if($('guide').classList.contains('on'))guide(false);var st=STORIES[+b.dataset.story];S.metric=st.metric;S.method=st.method;S.period=st.period;S.agree=st.agree;
+  if(st.cmp){LS.method=st.cmp.method;LS.period=st.cmp.period;S.cmp=true;S.split=.5;}else S.cmp=false;
+  clearStory();b.setAttribute('aria-pressed','true');render();if(st.fit)fitTo(st.fit);else home();$('mapbox').scrollIntoView({behavior:'smooth',block:'center'});};});
 
-// place search (OpenStreetMap Nominatim, on submit only)
-function msg(t){var m=document.getElementById('msg');m.textContent=t;m.style.display=t?'block':'none';if(t)setTimeout(function(){m.style.display='none';},6000);}
+// guide
+function guide(on){$('guide').classList.toggle('on',on);if(on)$('gOk').focus();else try{localStorage.setItem('ccfGuideSeen','1');}catch(e){}}
+$('help').onclick=function(){guide(true);};$('gOk').onclick=function(){guide(false);};
+$('guide').addEventListener('click',function(ev){if(ev.target===this)guide(false);});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&$('guide').classList.contains('on'))guide(false);});
+
+// place search
+function msg(t){var m=$('msg');m.textContent=t;m.style.display=t?'block':'none';if(t)setTimeout(function(){m.style.display='none';},6000);}
 function km(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.sqrt(x*x+y*y);}
-document.getElementById('find').onsubmit=function(ev){ev.preventDefault();var q=document.getElementById('q').value.trim();if(!q)return;msg('Searching…');
+$('find').onsubmit=function(ev){ev.preventDefault();var q=$('q').value.trim();if(!q)return;msg('Searching…');
   fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q='+encodeURIComponent(q),{headers:{'Accept-Language':'en'}}).then(function(r){return r.json();}).then(function(j){
     if(!j.length){msg('No place found for "'+q+'".');return;}
     var la=+j[0].lat,lo=+j[0].lon,best=null,bd=1e9;NODES.forEach(function(n){var d=km(la,lo,n.lat,n.lon);if(d<bd){bd=d;best=n;}});
@@ -502,19 +669,21 @@ document.getElementById('find').onsubmit=function(ev){ev.preventDefault();var q=
   }).catch(function(){msg('Place search is unavailable right now.');});};
 
 // URL state
-function writeHash(){var h='m='+S.metric+'&e='+S.method+'&p='+S.period+'&a='+(S.agree?1:0)+'&b='+S.base+(S.sel?'&s='+S.sel.id:'');try{history.replaceState(null,'','#'+h);}catch(e){}}
-function readHash(){var h=location.hash.slice(1);if(!h)return;h.split('&').forEach(function(kv){var p=kv.split('='),k=p[0],v=decodeURIComponent(p[1]||'');
-  if(k==='m'&&SC[v])S.metric=v;if(k==='e'&&METHODS[v])S.method=v;if(k==='p'&&/^[0-3]$/.test(v))S.period=+v;if(k==='a')S.agree=v==='1';if(k==='b'&&BASES[v])S.base=v;if(k==='s'&&byId[v])S.sel=byId[v];});
-  if(S.metric==='chg'&&S.period===0)S.period=3;}
-readHash();
+function writeHash(){var h='m='+S.metric+'&e='+S.method+'&p='+S.period+'&a='+(S.agree?1:0)+'&b='+S.base+(S.sel?'&s='+S.sel.id:'')+(S.cmp?'&c='+LS.method+'.'+LS.period+'.'+Math.round(S.split*100):'');try{history.replaceState(null,'','#'+h);}catch(e){}}
+function readHash(){var h=location.hash.slice(1);if(!h)return false;h.split('&').forEach(function(kv){var p=kv.split('='),k=p[0],v=decodeURIComponent(p[1]||'');
+  if(k==='m'&&SC[v])S.metric=v;if(k==='e'&&METHODS[v])S.method=v;if(k==='p'&&/^[0-3]$/.test(v))S.period=+v;if(k==='a')S.agree=v==='1';if(k==='b'&&BASES[v])S.base=v;if(k==='s'&&byId[v])S.sel=byId[v];
+  if(k==='c'){var c=v.split('.');if(METHODS[c[0]]&&/^[0-3]$/.test(c[1])){S.cmp=true;LS.method=c[0];LS.period=+c[1];S.split=Math.max(.05,Math.min(.95,(+c[2]||50)/100));}}});return true;}
+var hadHash=readHash();
 
 var redraw=function(){if(S.base==='plain')setBase('plain');else render();};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){map.invalidateSize();},150);});
-if(window.innerWidth<=760){document.getElementById('ctrl').classList.add('min');var cb=document.getElementById('collapse');cb.textContent='Show';cb.setAttribute('aria-expanded','false');}
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){map.invalidateSize();clip();},150);});
+if(window.innerWidth<=760){$('ctrl').classList.add('min');var cb=$('collapse');cb.textContent='Show';cb.setAttribute('aria-expanded','false');}
 setBase(S.base);
 if(S.sel)map.setView([S.sel.lat,S.sel.lon],7);
+var seen=false;try{seen=localStorage.getItem('ccfGuideSeen')==='1';}catch(e){seen=true;}
+if(!seen&&!hadHash)guide(true);
 })();
 </script>
 </body>
