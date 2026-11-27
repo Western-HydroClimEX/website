@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compound coastal flooding explorer, HydroClimEX Lab</title>
+<meta name="description" content="Interactive map of how storm surge and extreme precipitation co-occur along the Pacific coast of North America, now and under climate change, from Fereshtehpour et al. (2026), Weather and Climate Extremes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Public+Sans:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/png" href="img/brand/favicon.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="assets/site.css">
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "969657aafaae4913b0bdd10236ce3ab5"}'></script><!-- End Cloudflare Web Analytics -->
+<style>
+.ccf-ctrl{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:18px}
+.ccf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ccf-row > .lbl{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);min-width:132px}
+.ccf-row .chip[disabled]{opacity:.4;cursor:not-allowed}
+.ccf-tog{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;cursor:pointer}
+.ccf-tog input{accent-color:var(--depth);width:16px;height:16px}
+.ccf-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:960px){.ccf-main{grid-template-columns:minmax(0,1fr)}}
+.ccf-mapbox{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--band)}
+#ccfmap{height:min(72vh,640px);min-height:420px;background:var(--band)}
+.ccf-legend{position:absolute;left:12px;bottom:12px;z-index:500;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.78rem;box-shadow:0 2px 10px rgba(0,0,0,.08);max-width:300px}
+.ccf-legend b{display:block;font-size:.8rem;margin-bottom:6px}
+.ccf-legend .bar{height:10px;border-radius:3px;margin-bottom:4px}
+.ccf-legend .ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--muted)}
+.ccf-legend .ends{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);margin-top:3px;gap:12px}
+.ccf-side{display:grid;gap:14px}
+.ccf-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:10px}
+.ccf-panel h3{margin:0;font-size:1.02rem}
+.ccf-panel .sub{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+.ccf-panel p{margin:0;font-size:.88rem;color:var(--muted)}
+.ccf-chart svg{width:100%;height:auto;display:block}
+.ccf-chart text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.ccf-keys{display:flex;flex-wrap:wrap;gap:10px;font-size:.76rem;color:var(--muted)}
+.ccf-keys i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+table.ccf-t{width:100%;border-collapse:collapse;font-size:.82rem}
+table.ccf-t th,table.ccf-t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.ccf-t th:first-child,table.ccf-t td:first-child{text-align:left}
+table.ccf-t th{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;vertical-align:bottom;white-space:normal}
+table.ccf-t tr.sel td{background:var(--depth-soft)}
+.ccf-scroll{overflow-x:auto}
+.ccf-tip{font-family:var(--body);font-size:.8rem;line-height:1.35}
+.leaflet-container{font-family:var(--body)}
+.leaflet-tooltip.ccf-tip{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.leaflet-tooltip.ccf-tip::before{display:none}
+.leaflet-control-attribution{font-size:10px}
+.ccf-note{font-size:.85rem;color:var(--muted)}
+.ccf-howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:860px){.ccf-howto{grid-template-columns:minmax(0,1fr)}}
+.ccf-howto h3{font-size:1rem;margin:0 0 6px}
+.ccf-howto p{margin:0;font-size:.9rem;color:var(--muted)}
+.ccf-bad{color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="HydroClimEX Lab, home"><img class="lg lg-light" src="img/brand/logo-light.png" alt="HydroClimEx" width="498" height="142"><img class="lg lg-dark" src="img/brand/logo-dark.png" alt="" width="498" height="142"><span class="bt"><small>Hydroclimate Extremes Lab</small><small>Western University</small></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+<nav class="main" id="mainnav" aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="data.html" aria-current="page">Data and code</a><a href="news.html">News</a><a class="join" href="join.html">Join us</a></nav>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap">
+<p class="eyebrow">Data and code · Interactive tool</p>
+<h1>Compound coastal flooding explorer</h1>
+<p class="lede">How often do storm surge and heavy rain strike the Pacific coast of North America together, and how will that change this century? Explore 500 coastal sites from California to Alaska, under four regional climate models and a high emissions scenario.</p>
+</div></section>
+
+<section style="padding-top:28px">
+<div class="wrap">
+  <div class="ccf-ctrl" role="group" aria-label="Map settings">
+    <div class="ccf-row" id="r-metric"><span class="lbl">Show</span>
+      <button class="chip" type="button" data-metric="tau" aria-pressed="true">Dependence (Kendall's tau)</button>
+      <button class="chip" type="button" data-metric="jrp" aria-pressed="false">Joint return period</button>
+      <button class="chip" type="button" data-metric="chg" aria-pressed="false">Change in joint return period</button>
+    </div>
+    <div class="ccf-row" id="r-method"><span class="lbl">Event definition</span>
+      <button class="chip" type="button" data-method="BMsurge" aria-pressed="true" title="Annual maximum surge, paired with the largest precipitation within one day either side (AMS-P in the paper)">Annual max surge</button>
+      <button class="chip" type="button" data-method="BMprecip" aria-pressed="false" title="Annual maximum precipitation, paired with the largest surge within one day either side (AMP-S in the paper)">Annual max precipitation</button>
+      <button class="chip" type="button" data-method="POT" aria-pressed="false" title="Surge and precipitation peaks above their 95th percentiles, paired when within 3 days (POT in the paper)">Peaks over threshold</button>
+    </div>
+    <div class="ccf-row" id="r-period"><span class="lbl">Period</span>
+      <button class="chip" type="button" data-period="0" aria-pressed="true">2006 to 2025 (baseline)</button>
+      <button class="chip" type="button" data-period="1" aria-pressed="false">2031 to 2050</button>
+      <button class="chip" type="button" data-period="2" aria-pressed="false">2061 to 2080</button>
+      <button class="chip" type="button" data-period="3" aria-pressed="false">2080 to 2099</button>
+    </div>
+    <div class="ccf-row"><span class="lbl">Model agreement</span>
+      <label class="ccf-tog"><input type="checkbox" id="agree"> Fade sites where fewer than 3 of the 4 models agree on the sign</label>
+    </div>
+  </div>
+
+  <div class="ccf-main">
+    <div class="ccf-mapbox">
+      <div id="ccfmap" role="region" aria-label="Map of coastal sites"></div>
+      <div class="ccf-legend" id="legend" aria-live="polite"></div>
+    </div>
+    <aside class="ccf-side">
+      <div class="ccf-panel" id="detail" aria-live="polite">
+        <h3>Pick a site on the map</h3>
+        <p>Click any dot to see how dependence and joint return periods evolve across the three event definitions and four periods at that site.</p>
+      </div>
+      <div class="ccf-panel">
+        <h3>What you are looking at</h3>
+        <p id="explain"></p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ccf-panel" style="margin-top:18px">
+    <h3 id="zt-title">Regional summary</h3>
+    <p class="sub" id="zt-sub"></p>
+    <div class="ccf-scroll"><table class="ccf-t" id="ztable"></table></div>
+    <p class="ccf-note">Values are medians across the sites in each region. Regions follow the paper: West (California, south of 42°N), Northwest (Washington and Oregon, 42 to 48°N), British Columbia (48 to 54.5°N) and Alaska (north of 54.5°N). Click a row to zoom to that region.</p>
+  </div>
+</div>
+</section>
+
+<section style="background:var(--band);border-top:1px solid var(--line)">
+<div class="wrap">
+  <div class="ccf-howto">
+    <div><h3>Dependence</h3><p>Kendall's tau measures how strongly extreme surge and extreme precipitation tend to occur together at a site. Positive values mean that when one is high, the other tends to be high too, so both can hit the coast at the same time. The map shows the mean across four regional climate models.</p></div>
+    <div><h3>Joint return period</h3><p>The average number of years between compound events in which daily maximum surge and daily precipitation both exceed their own 98th percentile (for precipitation, the 98th percentile of wet days with at least 1 mm). It comes from a copula fitted to the paired events (the "AND" scenario). Shorter joint return periods mean compound flooding is more frequent. We show the median of the four models, because single models can give extremely large values where events almost never coincide.</p></div>
+    <div><h3>Change and agreement</h3><p>Change is the percent change in the joint return period from the 2006 to 2025 baseline, averaged over the models and capped at +300%; where a compound event never occurs in the baseline but does in the future, the change is set to minus 100%. Negative values (warm colours) mean compound events become more frequent. The agreement switch shows where at least 3 of the 4 models agree on the direction of change. This is a simpler check than the bootstrap significance test used in the paper.</p></div>
+  </div>
+  <div class="prose" style="margin-top:34px;max-width:none">
+    <h2 style="margin:0">Source and data</h2>
+    <p class="muted">Fereshtehpour M., Casas-Prat M., Najafi M.R., Cousineau J. (2026). Changing patterns of compound coastal flooding along the Pacific coast of North America: precipitation-surge interactions under climate change. <i>Weather and Climate Extremes</i>. <a href="https://doi.org/10.1016/j.wace.2026.100963" target="_blank" rel="noopener">doi.org/10.1016/j.wace.2026.100963</a></p>
+    <p class="muted">Storm surge comes from the Canadian Coastal Climate Risk Information System (Cousineau and Murphy, 2022), simulated with TELEMAC at about 250 m resolution along the coast. Precipitation comes from NA-CORDEX at 0.22°. Both are driven by four regional climate model runs (CanESM2-CanRCM4, CanESM2-CRCM5, GFDL-ESM2M-WRF and MPI-ESM-MR-CRCM5) under RCP8.5, the only scenario available for this surge dataset, so the projections are best read as an upper bound for long-term adaptation planning. The 500 sites are near-shore nodes at least 5 m deep, spread evenly along the coastline. The paper is open access. You can download the site summary table behind this map; please cite the paper if you use it.</p>
+    <div class="btns"><a class="btn primary" href="data/ccf_node_summary.csv" download>Download the site summary (CSV)</a><a class="btn" href="data/ccf_node_summary_README.txt" target="_blank" rel="noopener">Column guide</a><a class="btn" href="https://doi.org/10.1016/j.wace.2026.100963" target="_blank" rel="noopener">Read the paper</a></div>
+  </div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">
+<div><a class="flogo" href="index.html" aria-label="HydroClimEX Lab, home"><img class="lg lg-light" src="img/brand/logo-light.png" alt="HydroClimEx" width="498" height="142"><img class="lg lg-dark" src="img/brand/logo-dark.png" alt="" width="498" height="142"></a><span>Hydroclimate Extremes and Climate Change Lab</span><span>Department of Civil and Environmental Engineering, Western University</span><span>Spencer Engineering Building, Room 3079, London, Ontario N6A 5B9, Canada</span></div>
+<div><b>Explore</b><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="saint-lucia.html">Saint Lucia case study</a><a href="people.html">People</a><a href="publications.html">Publications</a><a href="join.html">Join us</a></div>
+<div><b>Elsewhere</b><a href="https://returnperiod.substack.com/" target="_blank" rel="noopener">The Return Period newsletter</a><a href="https://www.eng.uwo.ca/civil/faculty/najafi_m/" target="_blank" rel="noopener">Faculty page at Western</a><a href="https://www.uwo.ca/multihazard_risk_resilience/index.html" target="_blank" rel="noopener">Centre for Multihazard Risk and Resilience</a><a href="https://scholar.google.ca/citations?user=OrbZSMcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-1652-3135" target="_blank" rel="noopener">ORCID</a><a href="https://www.linkedin.com/in/mohammad-reza-najafi-26027255/" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/RezaNajafi61" target="_blank" rel="noopener">X (@RezaNajafi61)</a></div>
+<div><b>Credits</b><span>Satellite imagery and animations: NASA, NOAA and USGS, public domain.</span><span>Stock footage: Pexels contributors, Pexels licence.</span><span>Basemap: OpenStreetMap contributors and CARTO.</span><span>Photos, figures and logo: HydroClimEX Lab.</span></div>
+</div></footer>
+<script src="assets/site.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data/ccf-nodes.js"></script>
+<script>
+(function(){
+'use strict';
+var D = window.CCF_DATA; if(!D || !window.L){return;}
+var NODES = D.nodes;
+var METHODS = {BMsurge:'Annual max surge', BMprecip:'Annual max precipitation', POT:'Peaks over threshold'};
+var MCOL = {BMsurge:'--depth', BMprecip:'--signal', POT:'--slate'};
+var PERIODS = ['2006 to 2025','2031 to 2050','2061 to 2080','2080 to 2099'];
+var PSHORT = ['Base','2040s','2070s','2090s'];
+var ZONES = ['West','Northwest','British Columbia','Alaska'];
+var ZBOUNDS = {West:[[35.5,-125.5],[42,-120]], Northwest:[[42,-125.5],[48.5,-121.5]], 'British Columbia':[[48,-134],[55,-122]], Alaska:[[54.5,-146],[60.5,-130]]};
+// entry layout: [tau, tau_sd, tau_agree, jrp, jrp_log10sd, chg, chg_agree]
+var S = {metric:'tau', method:'BMsurge', period:0, agree:false, sel:null};
+
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function isDark(){var t=document.documentElement.getAttribute('data-theme'); if(t) return t==='dark'; return matchMedia('(prefers-color-scheme: dark)').matches;}
+
+// colour ramps (perceptually ordered, colour-blind safe blue/orange diverging)
+var WARM=['#FDEEE6','#F7B79A','#EE7F59','#C24F29','#7A2A12'];
+var COOL=['#E6F0F8','#A9CBE6','#6A9FCF','#1D5C96','#0E3558'];
+function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)];}
+function ramp(stops,t){t=Math.max(0,Math.min(1,t));var n=stops.length-1,i=Math.min(n-1,Math.floor(t*n)),f=t*n-i,a=hex(stops[i]),b=hex(stops[i+1]);
+  return 'rgb('+Math.round(a[0]+(b[0]-a[0])*f)+','+Math.round(a[1]+(b[1]-a[1])*f)+','+Math.round(a[2]+(b[2]-a[2])*f)+')';}
+function divColor(v,lo,hi,warmIsNeg){ // lo<0<hi
+  if(v==null) return '#999';
+  var neg = v<0, t = neg ? v/lo : v/hi;
+  var useWarm = warmIsNeg ? neg : !neg;
+  return ramp(useWarm?WARM:COOL, 0.08+0.92*Math.min(1,Math.abs(t)));
+}
+var SCALE = {
+  tau:{lo:-0.3,hi:0.3,color:function(v){return divColor(v,-0.3,0.3,false);},
+       title:'Dependence between surge and precipitation (Kendall\'s tau)',ticks:['-0.3','-0.15','0','0.15','0.3'],ends:['Extremes avoid each other','Extremes coincide'],
+       bar:function(){return 'linear-gradient(90deg,'+COOL.slice().reverse().join(',')+','+WARM.join(',')+')';}},
+  jrp:{color:function(v){if(v==null)return '#999';var t=(Math.log10(Math.max(1,v)))/3;return ramp(WARM.slice().reverse().concat([]),t);},
+       title:'Joint return period (years, median of 4 models)',ticks:['1','10','100','1000+'],ends:['More frequent','Rarer'],
+       bar:function(){return 'linear-gradient(90deg,'+WARM.slice().reverse().join(',')+')';}},
+  chg:{color:function(v){return divColor(v,-100,300,true);},
+       title:'Change in joint return period from baseline (%)',ticks:['-100','-50','0','+150','+300'],ends:['Compound events more frequent','Less frequent'],
+       bar:null}
+};
+SCALE.chg.bar=function(){return 'linear-gradient(90deg,'+WARM.slice().reverse().join(',')+','+COOL.join(',')+')';};
+
+function entry(n,m,p){return n[m][p];}
+function val(n){var e=entry(n,S.method,S.period); if(S.metric==='tau')return e[0]; if(S.metric==='jrp')return e[3]; return S.period? e[5]:null;}
+function agreeOK(n){var e=entry(n,S.method,S.period); if(S.metric==='tau')return e[2]>=3; if(S.metric==='chg')return S.period? e[6]>=3:true; return true;}
+
+function fmtJ(v){if(v==null)return '–';if(v>=1e4)return '>10,000';if(v>=100)return Math.round(v).toLocaleString();if(v>=10)return v.toFixed(0);return v.toFixed(1);}
+function fmtT(v){return v==null?'–':(v>0?'+':'')+v.toFixed(2);}
+function fmtC(v){return v==null?'–':(v>0?'+':'')+Math.round(v)+'%'+(v>=300?' (cap)':'');}
+function fmt(v){return S.metric==='tau'?fmtT(v):S.metric==='jrp'?fmtJ(v)+' yr':fmtC(v);}
+
+// map
+var map = L.map('ccfmap',{zoomSnap:0.25,scrollWheelZoom:false,worldCopyJump:false,preferCanvas:true});
+map.on('focus',function(){map.scrollWheelZoom.enable();}); map.on('blur',function(){map.scrollWheelZoom.disable();});
+map.getContainer().addEventListener('click',function(){map.scrollWheelZoom.enable();});
+var tiles=null;
+function setTiles(){
+  var url = isDark() ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png' : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+  if(tiles) map.removeLayer(tiles);
+  tiles = L.tileLayer(url,{subdomains:'abcd',maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+}
+setTiles();
+var bounds = L.latLngBounds(NODES.map(function(n){return [n.lat,n.lon];}));
+map.fitBounds(bounds,{padding:[20,20]});
+
+var markers = NODES.map(function(n){
+  var mk = L.circleMarker([n.lat,n.lon],{radius:4.8,weight:0.7,color:'rgba(0,0,0,.35)',fillOpacity:0.92});
+  mk.on('click',function(){select(n);});
+  mk.bindTooltip('',{className:'ccf-tip',direction:'top',offset:[0,-4]});
+  mk.on('tooltipopen',function(){mk.setTooltipContent(tip(n));});
+  mk.addTo(map); mk._n=n; return mk;
+});
+var ring = L.circleMarker([0,0],{radius:11,weight:2.5,color:css('--ink')||'#0E2233',fill:false,interactive:false});
+
+function tip(n){
+  var v=val(n);
+  var s='<b>'+n.z+'</b> · site '+n.id+'<br>'+n.lat.toFixed(2)+'°N, '+Math.abs(n.lon).toFixed(2)+'°W<br>'+
+    (S.metric==='chg'&&!S.period?'<span class="ccf-bad">Pick a future period</span>':SCALE[S.metric].title.split(' (')[0]+': <b>'+fmt(v)+'</b>');
+  var e=entry(n,S.method,S.period);
+  if(S.metric==='tau') s+='<br>'+e[2]+' of 4 models share this sign';
+  if(S.metric==='chg'&&S.period) s+='<br>'+e[6]+' of 4 models share this sign';
+  return '<div>'+s+'</div>';
+}
+
+function render(){
+  var sc=SCALE[S.metric];
+  markers.forEach(function(mk){
+    var n=mk._n, v=val(mk._n), ok=!S.agree||agreeOK(n);
+    mk.setStyle({fillColor:sc.color(v),fillOpacity:ok?0.92:0.12,opacity:ok?1:0.25,radius:ok?4.8:3.5});
+    if(ok) mk.bringToFront();
+  });
+  if(S.sel){ring.setLatLng([S.sel.lat,S.sel.lon]).addTo(map).bringToFront(); ring.setStyle({color:css('--ink')});}
+  legend(); table(); explain(); if(S.sel) detail(S.sel);
+}
+
+function legend(){
+  var sc=SCALE[S.metric], el=document.getElementById('legend');
+  el.innerHTML='<b>'+sc.title+'</b><div class="bar" style="background:'+sc.bar()+'"></div><div class="ticks">'+sc.ticks.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><div class="ends"><span>'+sc.ends[0]+'</span><span>'+sc.ends[1]+'</span></div>'+
+   '<div class="ends" style="margin-top:6px"><span>'+METHODS[S.method]+', '+PERIODS[S.period]+'</span></div>';
+}
+
+function median(a){a=a.filter(function(x){return x!=null&&isFinite(x);}).sort(function(x,y){return x-y;});if(!a.length)return null;var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+function pct(a,b){return b?Math.round(100*a/b)+'%':'–';}
+
+function table(){
+  var m=S.method,p=S.period;
+  document.getElementById('zt-title').textContent='Regional summary: '+METHODS[m].toLowerCase()+', '+PERIODS[p];
+  document.getElementById('zt-sub').textContent='500 coastal sites, four RCP8.5 regional climate models';
+  var h='<thead><tr><th>Region</th><th>Sites</th><th>Median tau</th><th>Sites with positive tau, 3+ models agree</th><th>Median joint return period</th>'+(p?'<th>Median change in joint return period</th><th>Sites where events become more frequent, 3+ models agree</th>':'')+'</tr></thead><tbody>';
+  ZONES.concat(['All']).forEach(function(z){
+    var ns=NODES.filter(function(n){return z==='All'||n.z===z;});
+    var es=ns.map(function(n){return n[m][p];});
+    var posAg=es.filter(function(e){return e[0]>0&&e[2]>=3;}).length;
+    h+='<tr data-z="'+z+'"'+(z==='All'?' style="font-weight:600"':'')+'><td>'+(z==='All'?'All sites':z)+'</td><td>'+ns.length+'</td><td>'+fmtT(median(es.map(function(e){return e[0];})))+'</td><td>'+pct(posAg,ns.length)+'</td><td>'+fmtJ(median(es.map(function(e){return e[3];})))+' yr</td>';
+    if(p){var more=es.filter(function(e){return e[5]<0&&e[6]>=3;}).length;
+      h+='<td>'+fmtC(median(es.map(function(e){return e[5];})))+'</td><td>'+pct(more,ns.length)+'</td>';}
+    h+='</tr>';
+  });
+  var t=document.getElementById('ztable'); t.innerHTML=h+'</tbody>';
+  t.querySelectorAll('tbody tr').forEach(function(tr){tr.style.cursor='pointer';tr.addEventListener('click',function(){
+    var z=tr.getAttribute('data-z'); if(z==='All')map.fitBounds(bounds,{padding:[20,20]}); else map.fitBounds(ZBOUNDS[z]);
+    document.getElementById('ccfmap').scrollIntoView({behavior:'smooth',block:'center'});});});
+}
+
+function explain(){
+  var t={
+    tau:'Each dot is a coastal model site. Warm colours mark places where extreme surge and extreme precipitation tend to arrive together; cool colours mark places where they tend not to. The value is the mean of four regional climate models.',
+    jrp:'Each dot shows how many years, on average, separate compound events in which surge and precipitation both exceed their own 98th percentile. Darker, warmer dots mean compound events are more common. This is the median of four models.',
+    chg:'Each dot shows the percent change in the joint return period relative to 2006 to 2025. Warm dots mean shorter return periods, so compound flooding becomes more frequent; cool dots mean it becomes rarer. Increases are capped at +300%.'
+  }[S.metric];
+  var m={BMsurge:' Events are defined from the largest daily surge each year, paired with the largest precipitation within one day either side.',BMprecip:' Events are defined from the largest daily precipitation each year, paired with the largest surge within one day either side.',POT:' Events are surge and precipitation peaks above their 95th percentiles, grouped into storms with a 3-day run length and paired when they fall within 3 days of each other, so a year can hold several events.'}[S.method];
+  document.getElementById('explain').textContent=t+m;
+}
+
+function chartSVG(n){
+  var W=300,H=170,pl=40,pr=20,pt=12,pb=24,iw=W-pl-pr,ih=H-pt-pb;
+  var metric=S.metric, ms=['BMsurge','BMprecip','POT'];
+  var get=function(e,p){return metric==='tau'?e[0]:metric==='jrp'?(e[3]?Math.log10(Math.max(0.5,e[3])):null):(p?e[5]:0);};
+  var lo,hi,ticks,lab;
+  if(metric==='tau'){lo=-0.4;hi=0.4;ticks=[-0.4,-0.2,0,0.2,0.4];lab=function(v){return v.toFixed(1);};}
+  else if(metric==='jrp'){var mx=0;ms.forEach(function(m){n[m].forEach(function(e){mx=Math.max(mx,Math.log10(Math.max(1,e[3]||1)));});});
+    lo=0;hi=Math.max(2,Math.ceil(mx));ticks=[];for(var k=0;k<=hi;k++)ticks.push(k);lab=function(v){return v>=4?'1e'+v:String(Math.pow(10,v));};}
+  else {lo=-100;hi=300;ticks=[-100,0,100,200,300];lab=function(v){return (v>0?'+':'')+v+'%';};}
+  var x=function(i){return pl+iw*i/3;}, y=function(v){return pt+ih*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Trend across periods at this site">';
+  ticks.forEach(function(t){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="'+css('--line')+'" stroke-width="'+(t===0&&metric!=='jrp'?1.4:0.8)+'"/><text x="'+(pl-5)+'" y="'+(y(t)+3)+'" text-anchor="end">'+lab(t)+'</text>';});
+  PSHORT.forEach(function(p,i){s+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+p+'</text>';});
+  s+='<rect x="'+(x(S.period)-14)+'" y="'+pt+'" width="28" height="'+ih+'" fill="'+css('--depth-soft')+'" opacity=".55"/>';
+  ms.forEach(function(m){
+    var c=css(MCOL[m]), pts=[];
+    n[m].forEach(function(e,i){var v=get(e,i);if(v!=null)pts.push([x(i),y(v),e,i]);});
+    s+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(m===S.method?2.6:1.4)+'" opacity="'+(m===S.method?1:.6)+'" points="'+pts.map(function(q){return q[0]+','+q[1];}).join(' ')+'"/>';
+    pts.forEach(function(q){
+      var ag = metric==='tau'?q[2][2]:metric==='chg'?(q[3]?q[2][6]:4):4;
+      s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(m===S.method?3.6:2.6)+'" fill="'+(ag>=3?c:css('--surface'))+'" stroke="'+c+'" stroke-width="1.5"/>';});
+  });
+  return s+'</svg>';
+}
+
+function detail(n){
+  var el=document.getElementById('detail'), e=n[S.method];
+  var rows=PERIODS.map(function(p,i){var q=e[i];return '<tr'+(i===S.period?' class="sel"':'')+'><td>'+PSHORT[i]+'</td><td>'+fmtT(q[0])+' <span class="muted">('+q[2]+'/4)</span></td><td>'+fmtJ(q[3])+'</td><td>'+(i?fmtC(q[5])+' <span class="muted">('+q[6]+'/4)</span>':'–')+'</td></tr>';}).join('');
+  var mlabel = S.metric==='tau'?'Dependence (tau)':S.metric==='jrp'?'Joint return period (log scale, years)':'Change in joint return period';
+  el.innerHTML='<h3>'+n.z+', site '+n.id+'</h3><span class="sub">'+n.lat.toFixed(3)+'°N, '+Math.abs(n.lon).toFixed(3)+'°W</span>'+
+   '<div class="ccf-chart"><p style="margin-bottom:4px"><b style="color:var(--ink)">'+mlabel+'</b>, all three event definitions</p>'+chartSVG(n)+'</div>'+
+   '<div class="ccf-keys"><span><i style="background:var(--depth)"></i>Annual max surge</span><span><i style="background:var(--signal)"></i>Annual max precipitation</span><span><i style="background:var(--slate)"></i>Peaks over threshold</span></div>'+
+   '<p>Filled points: at least 3 of 4 models agree on the sign. Hollow points: models disagree.</p>'+
+   '<p style="margin-top:4px"><b style="color:var(--ink)">'+METHODS[S.method]+'</b></p>'+
+   '<div class="ccf-scroll"><table class="ccf-t"><thead><tr><th>Period</th><th>Tau (agree)</th><th>Joint RP (yr)</th><th>Change (agree)</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+function select(n){S.sel=n; render(); if(window.innerWidth<960) document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+function bindChips(rowId,key,parse){
+  document.querySelectorAll('#'+rowId+' .chip').forEach(function(b){b.addEventListener('click',function(){
+    if(b.disabled)return;
+    document.querySelectorAll('#'+rowId+' .chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    S[key]=parse(b.dataset[key]); sync(); render();});});
+}
+function sync(){
+  // change needs a future period
+  var base=document.querySelector('#r-period [data-period="0"]');
+  if(S.metric==='chg'){ base.disabled=true; if(S.period===0){S.period=3; document.querySelectorAll('#r-period .chip').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.period==='3'?'true':'false');});} }
+  else base.disabled=false;
+  var ag=document.getElementById('agree'); ag.disabled=(S.metric==='jrp'); ag.parentNode.style.opacity=ag.disabled?.45:1;
+  ag.parentNode.title=ag.disabled?'Model agreement on sign applies to dependence and to change, not to the return period itself':'';
+}
+bindChips('r-metric','metric',String); bindChips('r-method','method',String); bindChips('r-period','period',Number);
+document.getElementById('agree').addEventListener('change',function(e){S.agree=e.target.checked;render();});
+
+var redraw=function(){setTiles();render();};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+sync(); render();
+})();
+</script>
+</body>
+</html>
