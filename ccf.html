@@ -170,6 +170,47 @@ table.x-t tbody tr:hover td{background:var(--band)}
 @media (max-width:860px){.x-primer{grid-template-columns:minmax(0,1fr)}}
 .x-primer svg{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
 .x-primer svg text{font-family:var(--body)}
+
+/* ===== design pass: flat, restrained, agency style ===== */
+@media (min-width:1021px){.x-side{max-height:min(78vh,720px);overflow:auto;padding-right:2px;scrollbar-width:thin}}
+.x-float{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:6px;box-shadow:0 1px 3px rgba(8,20,30,.16)}
+.x-mapbox{border-radius:6px}
+.x-panel{border-radius:6px}
+/* key findings as an editorial row */
+.x-stories{gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:22px}
+.x-story{background:none;border:0;border-radius:0;padding:14px 22px 16px 0;box-shadow:none!important;transform:none!important;gap:6px}
+.x-story+.x-story{padding-left:22px;border-left:1px solid var(--line)}
+.x-story:hover{transform:none;box-shadow:none}
+.x-story:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.x-story[aria-pressed="true"]{box-shadow:none}
+.x-story[aria-pressed="true"] .k{color:var(--signal)}
+.x-story .k{color:var(--muted)}
+.x-story b{font-family:var(--display);font-size:1.06rem;font-weight:700}
+.x-story span.go{font-size:.8rem;font-weight:600;color:var(--depth);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (max-width:900px){.x-story+.x-story{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+/* segmented controls */
+.x-seg{gap:0}
+.x-seg button{border-radius:0;margin:0 -1px -1px 0;padding:5px 10px;font-size:.78rem}
+.x-seg button:first-child{border-top-left-radius:4px;border-bottom-left-radius:4px}
+.x-seg button:last-child{border-top-right-radius:4px;border-bottom-right-radius:4px}
+.x-seg button[aria-pressed="true"]{background:var(--depth);border-color:var(--depth);color:#fff;position:relative;z-index:1}
+.x-ib{border-radius:4px;display:inline-flex;align-items:center;gap:6px}
+.x-ib[aria-pressed="true"]{background:var(--depth);border-color:var(--depth);color:#fff}
+.x-tools input{border-radius:4px}
+.x-base{gap:0}.x-base .x-ib{border-radius:0;margin-left:-1px}.x-base .x-ib:first-child{border-radius:4px 0 0 4px}.x-base .x-ib:last-child{border-radius:0 4px 4px 0}
+/* timeline */
+.x-play{width:34px;height:34px;border-radius:4px}
+.x-stop i{width:13px;height:13px;border-width:2px}
+.x-track::before,.x-track .fill{top:5px;height:2px}
+.x-stop[aria-pressed="true"] i{box-shadow:none;transform:scale(1.15)}
+/* compare handle */
+.x-handle{border-radius:4px;width:30px;height:44px;left:-15px;margin-top:-22px}
+/* status swatch */
+.x-chip{border-radius:4px;padding:3px 9px 3px 7px;font-weight:600}
+.x-chip i{border-radius:2px}
+.x-cats i{border-radius:2px}
+.x-guide .card{border-radius:6px}
+.x-guide{background:rgba(8,20,30,.35)}
 </style>
 </head>
 <body>
@@ -188,9 +229,9 @@ table.x-t tbody tr:hover td{background:var(--band)}
 <section style="padding-top:22px">
 <div class="wrap">
   <div class="x-stories" role="group" aria-label="Key findings">
-    <button class="x-story" type="button" data-story="0" aria-pressed="false"><span class="k">Finding 1</span><b>Surge and rain team up most in the mid latitudes</b><span class="t">Dependence between the two drivers peaks along Washington, Oregon and southern British Columbia and fades toward Alaska.</span><span class="go">Show on the map →</span></button>
-    <button class="x-story" type="button" data-story="1" aria-pressed="false"><span class="k">Finding 2</span><b>Compound events become far more frequent in the north</b><span class="t">By 2080 to 2099, models agree that joint return periods shrink across much of Alaska and British Columbia, with events up to five to ten times more frequent at some sites.</span><span class="go">Show on the map →</span></button>
-    <button class="x-story" type="button" data-story="2" aria-pressed="false"><span class="k">Finding 3</span><b>How you define an event changes the answer</b><span class="t">Conditioning on the yearly maximum surge shows large shortening of joint return periods in British Columbia, but the paper finds much of this within natural variability.</span><span class="go">Show on the map →</span></button>
+    <button class="x-story" type="button" data-story="0" aria-pressed="false"><span class="k">Finding 1</span><b>Surge and rain team up most in the mid latitudes</b><span class="t">Dependence between the two drivers peaks along Washington, Oregon and southern British Columbia and fades toward Alaska.</span><span class="go">View on map</span></button>
+    <button class="x-story" type="button" data-story="1" aria-pressed="false"><span class="k">Finding 2</span><b>Compound events become far more frequent in the north</b><span class="t">By 2080 to 2099, models agree that joint return periods shrink across much of Alaska and British Columbia, with events up to five to ten times more frequent at some sites.</span><span class="go">View on map</span></button>
+    <button class="x-story" type="button" data-story="2" aria-pressed="false"><span class="k">Finding 3</span><b>How you define an event changes the answer</b><span class="t">Conditioning on the yearly maximum surge shows large shortening of joint return periods in British Columbia, but the paper finds much of this within natural variability.</span><span class="go">View on map</span></button>
   </div>
 
   <div class="x-main">
@@ -215,10 +256,10 @@ table.x-t tbody tr:hover td{background:var(--band)}
       </div>
 
       <div class="x-float x-tools">
-        <form id="find" role="search"><input id="q" type="search" placeholder="Find a place, e.g. Tofino" aria-label="Find a coastal place"><button class="x-ib" type="submit">Go</button></form>
+        <form id="find" role="search"><input id="q" type="search" placeholder="Find a place, e.g. Tofino" aria-label="Find a coastal place"><button class="x-ib" type="submit" aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button></form>
         <button class="x-ib" type="button" id="cmp" aria-pressed="false" title="Swipe between two settings">Compare</button>
-        <button class="x-ib" type="button" id="help" title="How to use this map" aria-label="How to use this map">?</button>
-        <button class="x-ib" type="button" id="fs" title="Full screen" aria-label="Full screen">⤢</button>
+        <button class="x-ib" type="button" id="help" title="How to use this map">Guide</button>
+        <button class="x-ib" type="button" id="fs" title="Full screen" aria-label="Full screen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
       </div>
       <div class="x-float x-base" role="group" aria-label="Basemap">
         <button class="x-ib" type="button" data-base="ocean" aria-pressed="true">Ocean</button>
@@ -227,7 +268,7 @@ table.x-t tbody tr:hover td{background:var(--band)}
       </div>
       <div class="x-float x-msg" id="msg" role="status"></div>
       <div class="x-float x-legend" id="legend" aria-live="polite"></div>
-      <div class="x-divider" id="divider"><button class="x-handle" type="button" id="handle" aria-label="Drag to compare the two sides">⇔</button></div>
+      <div class="x-divider" id="divider"><button class="x-handle" type="button" id="handle" aria-label="Drag to compare the two sides"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 5 3 9l4 4M11 5l4 4-4 4"/></svg></button></div>
       <div class="x-float x-side-lbl" id="lblL"><b>Left side</b>
         <select id="lMethod" aria-label="Left side event definition"><option value="BMsurge">Max surge</option><option value="BMprecip">Max rain</option><option value="POT">Peaks over threshold</option></select>
         <select id="lPeriod" aria-label="Left side period"><option value="0">2006 to 2025</option><option value="1">2031 to 2050</option><option value="2">2061 to 2080</option><option value="3">2080 to 2099</option></select>
@@ -239,7 +280,7 @@ table.x-t tbody tr:hover td{background:var(--band)}
         <span style="font-size:.72rem;color:var(--muted)">Period: use the timeline below</span>
       </div>
       <div class="x-guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="card">
-        <h3 id="gTitle">How to use this map</h3>
+        <h3 id="gTitle">Using this map</h3>
         <ol>
           <li><b>Choose what to show.</b> Outlook gives a plain-language answer; Dependence, Joint return period and Change show the numbers behind it.</li>
           <li><b>Choose an event definition.</b> The three ways of picking compound events give different answers, which is one of the study's main messages.</li>
@@ -248,7 +289,7 @@ table.x-t tbody tr:hover td{background:var(--band)}
           <li><b>Compare</b> swipes between two settings, such as today against late century, or one event definition against another.</li>
         </ol>
         <p class="note">For research, education and planning support. Results come from four regional climate models under a high emissions scenario and do not replace site-specific engineering analysis.</p>
-        <button class="btn primary" type="button" id="gOk" style="justify-self:start">Got it, let me explore</button>
+        <button class="btn primary" type="button" id="gOk" style="justify-self:start">Close</button>
       </div></div>
 
       <div class="x-float x-time" role="group" aria-label="Time period">
@@ -265,11 +306,11 @@ table.x-t tbody tr:hover td{background:var(--band)}
 
     <aside class="x-side">
       <div class="x-panel" id="detail" aria-live="polite">
-        <h3>Pick a site</h3>
+        <h3>Site details</h3>
         <p>Click any dot on the map or the latitude chart below, or search for a place, to see how compound flooding changes at that site across all event definitions and periods.</p>
       </div>
       <div class="x-panel">
-        <h3>What you are looking at</h3>
+        <h3>Reading the map</h3>
         <p id="explain"></p>
       </div>
     </aside>
@@ -277,7 +318,7 @@ table.x-t tbody tr:hover td{background:var(--band)}
 
   <div class="x-panel x-prof" style="margin-top:16px">
     <h3 id="pf-title">Along the coast</h3>
-    <p class="hint">Every site plotted by latitude, from California on the left to Alaska on the right. Hover to find a site on the map; click to select it.</p>
+    <p class="hint">Every site plotted by latitude, from California on the left to Alaska on the right; the line is a running median. For outlook and change, values below zero mean compound events become more frequent, and the shaded band marks at least a 20% shorter joint return period. Hover to find a site on the map; click to select it.</p>
     <div id="profile"></div>
   </div>
 
@@ -292,22 +333,41 @@ table.x-t tbody tr:hover td{background:var(--band)}
 <section style="background:var(--band);border-top:1px solid var(--line)">
 <div class="wrap">
   <div class="x-primer">
-    <svg viewBox="0 0 560 300" role="img" aria-labelledby="prT prD"><title id="prT">How compound coastal flooding happens</title><desc id="prD">A storm pushes sea water onto the coast as storm surge while heavy rain falls on the land; where both arrive together, river and drainage water cannot drain to the sea and flooding is deeper.</desc>
-      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7A93"/><stop offset="1" stop-color="#B8C9D8"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA3"/><stop offset="1" stop-color="#0E3558"/></linearGradient></defs>
-      <rect width="560" height="300" fill="url(#sky)"/>
-      <g fill="#E9EEF3" opacity=".95"><ellipse cx="360" cy="52" rx="78" ry="26"/><ellipse cx="420" cy="40" rx="56" ry="24"/><ellipse cx="300" cy="60" rx="46" ry="18"/></g>
-      <g stroke="#E9EEF3" stroke-width="2" stroke-linecap="round" opacity=".85"><line x1="300" y1="84" x2="292" y2="104"/><line x1="330" y1="88" x2="322" y2="108"/><line x1="360" y1="84" x2="352" y2="104"/><line x1="390" y1="88" x2="382" y2="108"/><line x1="420" y1="84" x2="412" y2="104"/><line x1="450" y1="80" x2="442" y2="100"/><line x1="316" y1="118" x2="308" y2="138"/><line x1="376" y1="118" x2="368" y2="138"/><line x1="436" y1="114" x2="428" y2="134"/></g>
-      <path d="M0 196 C60 186 110 184 170 190 L230 200 L230 300 L0 300Z" fill="url(#sea)"/>
-      <path d="M0 214 C60 206 110 204 170 210 L230 216 L230 300 L0 300Z" fill="#0E3558" opacity=".35"/>
-      <path d="M230 200 L560 168 L560 300 L230 300Z" fill="#7C8B6A"/>
-      <path d="M230 200 C300 196 340 194 390 188 C440 184 500 182 560 178 L560 186 C500 190 440 192 392 196 C340 202 300 204 232 206Z" fill="#3E7DB3" opacity=".9"/>
-      <path d="M205 196 L262 196 L262 214 L205 214Z" fill="#3E7DB3" opacity=".55"/>
-      <g fill="#E9EEF3"><rect x="270" y="168" width="22" height="22"/><path d="M267 170 L281 156 L295 170Z" fill="#C24F29"/><rect x="304" y="172" width="18" height="18"/><path d="M301 174 L313 162 L325 174Z" fill="#C24F29"/></g>
-      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M60 176 L150 176"/><path d="M138 166 L152 176 L138 186"/></g>
-      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M520 196 L420 202"/><path d="M432 192 L418 202 L432 211"/></g>
-      <g font-size="14" font-weight="700" fill="#fff"><text x="22" y="164">Storm surge</text><text x="436" y="232">River and</text><text x="436" y="250">drainage water</text><text x="470" y="112">Heavy rain</text></g>
-      <rect x="196" y="252" width="200" height="34" rx="8" fill="#C24F29"/><text x="296" y="274" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Both at once: deeper flooding</text>
-    </svg>
+    <svg viewBox="0 0 640 320" role="img" aria-labelledby="prT prD" style="background:var(--surface)"><title id="prT">Cross-section of a compound coastal flood</title><desc id="prD">Storm surge raises the sea above its normal level while rainfall runoff raises the river. With the outlet blocked by the high sea, river water backs up and floods the low-lying coast.</desc>
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#C24F29" stroke-width="1.4"/></pattern></defs>
+  <g font-family="Public Sans, system-ui, sans-serif" font-size="12" fill="#4D6273">
+  <!-- sea at surge level -->
+  <path d="M20 168 L262 168 L262 270 L20 270Z" fill="#1D5C96" opacity=".85"/>
+  <path d="M20 196 L262 196" stroke="#fff" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <!-- flooded low-lying land -->
+  <path d="M262 168 L392 168 L392 182 C360 186 320 190 262 196Z" fill="url(#hatch)" opacity=".9"/>
+  <path d="M262 168 L392 168" stroke="#C24F29" stroke-width="1.6"/>
+  <!-- ground profile -->
+  <path d="M20 270 L180 262 L262 196 C320 190 360 186 392 182 C450 174 520 150 620 120 L620 300 L20 300Z" fill="#E7E2D6" stroke="#0E2233" stroke-width="1.6"/>
+  <!-- river stage on land, sloping toward the coast -->
+  <path d="M392 168 C450 160 520 138 620 108" stroke="#1D5C96" stroke-width="3" fill="none"/>
+  <!-- rainfall -->
+  <g stroke="#7FAED4" stroke-width="1.3">
+    <line x1="430" y1="40" x2="422" y2="62"/><line x1="460" y1="40" x2="452" y2="62"/><line x1="490" y1="40" x2="482" y2="62"/><line x1="520" y1="40" x2="512" y2="62"/><line x1="550" y1="40" x2="542" y2="62"/><line x1="580" y1="40" x2="572" y2="62"/>
+    <line x1="445" y1="74" x2="437" y2="96"/><line x1="475" y1="74" x2="467" y2="96"/><line x1="505" y1="74" x2="497" y2="96"/><line x1="535" y1="74" x2="527" y2="96"/><line x1="565" y1="74" x2="557" y2="96"/>
+  </g>
+  <!-- surge height marker -->
+  <g stroke="#0E2233" stroke-width="1.2"><line x1="70" y1="168" x2="70" y2="196"/><path d="M66 173 70 168 74 173M66 191 70 196 74 191" fill="none"/></g>
+  <!-- flow arrows -->
+  <path d="M606 92 C566 106 524 120 476 136" fill="none" stroke="#0E2233" stroke-width="1.3" marker-end="url(#ah)"/>
+  <defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#0E2233"/></marker></defs>
+  <!-- labels -->
+  <text x="80" y="186" fill="#fff" font-weight="600">Storm surge</text>
+  <text x="30" y="212" fill="#fff" opacity=".9">Normal sea level</text>
+  <text x="430" y="30" fill="#0E2233" font-weight="600">Heavy rainfall</text>
+  <text x="482" y="186" fill="#0E2233" font-weight="600">River carrying runoff</text>
+  <line x1="530" y1="174" x2="545" y2="142" stroke="#4D6273" stroke-width="1"/>
+  <text x="250" y="132" fill="#C24F29" font-weight="700">Backwater flooding</text>
+  <text x="250" y="148" fill="#4D6273">River cannot drain into the raised sea</text>
+  <line x1="320" y1="152" x2="322" y2="174" stroke="#4D6273" stroke-width="1"/>
+  <text x="20" y="24" font-size="11">Schematic, not to scale</text>
+  </g>
+</svg>
     <div><h2 style="margin:0 0 10px">Why compound flooding matters</h2><p class="muted" style="margin:0 0 10px">A storm can push sea water onto the coast as storm surge while also dropping heavy rain on the land. When both arrive together, swollen rivers and storm drains cannot empty into a raised sea, so water backs up and floods are deeper and longer than either driver would cause alone.</p><p class="muted" style="margin:0">Designs that treat surge and rain separately can underestimate this risk. This explorer shows where along the Pacific coast the two drivers tend to coincide, and how that is projected to change.</p></div>
   </div>
   <div class="x-howto">
@@ -467,7 +527,7 @@ function render(){
   styleLayer(MR,S); if(S.cmp)styleLayer(ML,LS);
   clip();
   var sat=S.base==='sat';
-  if(S.sel){ring.setLatLng([S.sel.lat,S.sel.lon]).addTo(map);pulse.setLatLng([S.sel.lat,S.sel.lon]).addTo(map);ring.setStyle({color:sat?'#fff':'#0E2233'});}
+  if(S.sel){ring.setLatLng([S.sel.lat,S.sel.lon]).addTo(map);ring.setStyle({color:sat?'#fff':'#0E2233'});}
   legend();timeline();table();explain();profile();mini();syncCmp();
   if(S.sel)detail(S.sel);
   syncSegs();writeHash();
@@ -520,7 +580,7 @@ function profile(){
   var tl=function(v){return S.metric==='tau'?v.toFixed(1):S.metric==='jrp'?['1','10','100','1000+'][v]+' yr':(v>0?'+':'')+v+'%';};
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Values at every site by latitude" id="pfsvg">';
   [[35,42,'West'],[42,48,'Northwest'],[48,54.5,'British Columbia'],[54.5,61,'Alaska']].forEach(function(z,i){s+='<rect x="'+px(z[0])+'" y="'+PF.pt+'" width="'+(px(z[1])-px(z[0]))+'" height="'+ih+'" fill="'+(i%2?css('--band'):'transparent')+'"/><text x="'+((px(z[0])+px(z[1]))/2)+'" y="'+(PF.pt+11)+'" text-anchor="middle" style="font-size:10.5px;letter-spacing:.06em">'+z[2].toUpperCase()+'</text>';});
-  if(needsFuture(S.metric)){s+='<rect x="'+PF.pl+'" y="'+py(-20)+'" width="'+(W-PF.pl-PF.pr)+'" height="'+(py(-100)-py(-20))+'" fill="#C24F29" opacity=".06"/><text x="'+(W-PF.pr-4)+'" y="'+(py(-100)-5)+'" text-anchor="end" style="fill:#A33A1B">MORE FREQUENT</text><text x="'+(W-PF.pr-4)+'" y="'+(py(300)+22)+'" text-anchor="end" style="fill:#1D5C96">LESS FREQUENT</text>';}
+  if(needsFuture(S.metric)){s+='<rect x="'+PF.pl+'" y="'+py(-20)+'" width="'+(W-PF.pl-PF.pr)+'" height="'+(py(-100)-py(-20))+'" fill="#C24F29" opacity=".06"/>';}
   ticks.forEach(function(t){s+='<line x1="'+PF.pl+'" x2="'+(W-PF.pr)+'" y1="'+py(t)+'" y2="'+py(t)+'" stroke="'+css('--line')+'" stroke-width="'+((t===0&&S.metric!=='jrp')?1.5:.7)+'"/><text x="'+(PF.pl-6)+'" y="'+(py(t)+3)+'" text-anchor="end">'+tl(t)+'</text>';});
   for(var lat=36;lat<=60;lat+=4)s+='<text x="'+px(lat)+'" y="'+(H-10)+'" text-anchor="middle">'+lat+'°N</text>';
   var pts=[];
@@ -591,7 +651,7 @@ function detail(n){
   var el=$('detail'),e=n[S.method],pp=S.period||3,c=CATS[CI[cat(e[pp])]],ang=anglesSVG(n);
   var rows=PERIODS.map(function(p,i){var q=e[i];return '<tr'+(i===S.period?' class="sel"':'')+'><td>'+PSHORT[i]+'</td><td>'+fmtT(q[0])+' <span class="muted">('+q[2]+'/4)</span></td><td>'+fmtJ(q[3])+'</td><td>'+(i?fmtC(q[5])+' <span class="muted">('+q[6]+'/4)</span>':'n/a')+'</td></tr>';}).join('');
   var ml=S.metric==='tau'?'Dependence (tau)':S.metric==='jrp'?'Joint return period (years, log scale)':'Change in joint return period';
-  el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h3>'+n.z+', site '+n.id+'</h3><span class="sub">'+n.lat.toFixed(3)+'°N, '+Math.abs(n.lon).toFixed(3)+'°W · '+METHODS[S.method]+'</span></div><button class="x-ib" type="button" id="clr" aria-label="Clear selection">✕</button></div>'+
+  el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h3>'+n.z+', site '+n.id+'</h3><span class="sub">'+n.lat.toFixed(3)+'°N, '+Math.abs(n.lon).toFixed(3)+'°W · '+METHODS[S.method]+'</span></div><button class="x-ib" type="button" id="clr" aria-label="Clear selection"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>'+
    '<div><span class="sub">Outlook for '+PERIODS[pp]+'</span><div style="margin-top:4px"><span class="x-chip"><i style="background:'+c.col+'"></i>'+c.label+'</span></div></div>'+
    '<p>'+plain(n)+'</p>'+
    '<div class="x-ang"><p style="margin-bottom:2px"><b style="color:var(--ink)">How closely surge and rain move together</b></p>'+ang.svg+'<div class="x-keys">'+ang.keys+'</div><p style="margin-top:6px">'+ang.text+' A narrower angle means the two drivers are more likely to peak together; 90° means unrelated.</p></div>'+
@@ -600,7 +660,7 @@ function detail(n){
    '<p>Filled points: at least 3 of 4 models agree on the sign. Hollow points: models disagree.</p>'+
    '<div class="x-scroll"><table class="x-t"><thead><tr><th>Period</th><th>Tau (agree)</th><th>Joint RP (yr)</th><th>Change (agree)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
    '<div class="x-actions"><button class="x-ib" type="button" id="zoomto">Zoom to site</button><button class="x-ib" type="button" id="share">Copy link to this view</button></div>';
-  $('clr').onclick=function(){S.sel=null;map.removeLayer(ring);map.removeLayer(pulse);$('detail').innerHTML='<h3>Pick a site</h3><p>Click any dot on the map or the latitude chart, or search for a place.</p>';render();};
+  $('clr').onclick=function(){S.sel=null;map.removeLayer(ring);map.removeLayer(pulse);$('detail').innerHTML='<h3>Site details</h3><p>Click any dot on the map or the latitude chart, or search for a place.</p>';render();};
   $('zoomto').onclick=function(){map.flyTo([n.lat,n.lon],9,{duration:.8});};
   $('share').onclick=function(ev){var b=ev.target;writeHash();(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(function(){b.textContent='Link copied';},function(){b.textContent='Copy from the address bar';});setTimeout(function(){b.textContent='Copy link to this view';},2200);};
 }
