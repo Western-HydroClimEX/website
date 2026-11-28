@@ -43,7 +43,7 @@
 .leaflet-container{font-family:var(--body)}
 .x-float{position:absolute;z-index:600;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px rgba(8,20,30,.14)}
 /* control panel */
-.x-ctrl{top:12px;left:12px;width:min(330px,calc(100% - 24px));padding:12px 12px 10px;display:grid;gap:10px}
+.x-ctrl{top:12px;left:12px;width:min(300px,calc(100% - 24px));padding:12px 12px 10px;display:grid;gap:10px}
 .x-ctrl .lbl{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:5px;display:block}
 .x-seg{display:flex;flex-wrap:wrap;gap:5px}
 .x-seg button{font:inherit;font-size:.8rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.3}
@@ -59,7 +59,7 @@
 /* tools top right */
 .x-tools{top:12px;right:12px;padding:6px;display:flex;gap:6px;align-items:center}
 .x-tools form{display:flex;gap:4px}
-.x-tools input{font:inherit;font-size:.82rem;width:190px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}
+.x-tools input{font:inherit;font-size:.82rem;width:150px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}
 .x-ib{font:inherit;font-size:.78rem;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
 .x-ib:hover{border-color:var(--depth)}
 .x-ib[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -154,6 +154,11 @@ table.x-t tbody tr:hover td{background:var(--band)}
  .x-stop small{display:none}
  .x-stop{font-size:.68rem}
 }
+/* documentary photo */
+.x-photo{margin:0 0 34px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:860px){.x-photo{grid-template-columns:minmax(0,1fr)}}
+.x-photo img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
+.x-photo figcaption{font-size:.9rem;color:var(--muted);line-height:1.55}
 /* guide */
 .x-guide{position:absolute;inset:0;z-index:700;display:none;place-items:center;background:rgba(8,20,30,.45);padding:16px}
 .x-guide.on{display:grid}
@@ -223,15 +228,16 @@ table.x-t tbody tr:hover td{background:var(--band)}
 <section class="page-head x-head"><div class="wrap">
 <p class="eyebrow">Data and code · Interactive tool</p>
 <h1>Compound coastal flooding explorer</h1>
-<p class="lede">When storm surge pushes the sea inland at the same time as heavy rain swells rivers and drains, coastal floods get worse. Explore how often that happens at 500 sites from California to Alaska, and how it changes this century under four regional climate models.</p>
+<p class="lede">Storm surge and heavy rainfall can combine to make coastal flooding worse. Explore how often extreme surge and extreme rainfall are projected to occur together at 500 coastal sites from California to Alaska, and how that changes through this century under four regional climate model simulations and a high emissions scenario (RCP8.5).</p>
+<p class="x-note" style="margin:10px 0 0;max-width:70ch">This tool supports regional hazard screening. It estimates how often extreme surge and precipitation coincide, not flood extent, depth or damage.</p>
 </div></section>
 
 <section style="padding-top:22px">
 <div class="wrap">
   <div class="x-stories" role="group" aria-label="Key findings">
-    <button class="x-story" type="button" data-story="0" aria-pressed="false"><span class="k">Finding 1</span><b>Surge and rain team up most in the mid latitudes</b><span class="t">Dependence between the two drivers peaks along Washington, Oregon and southern British Columbia and fades toward Alaska.</span><span class="go">View on map</span></button>
-    <button class="x-story" type="button" data-story="1" aria-pressed="false"><span class="k">Finding 2</span><b>Compound events become far more frequent in the north</b><span class="t">By 2080 to 2099, models agree that joint return periods shrink across much of Alaska and British Columbia, with events up to five to ten times more frequent at some sites.</span><span class="go">View on map</span></button>
-    <button class="x-story" type="button" data-story="2" aria-pressed="false"><span class="k">Finding 3</span><b>How you define an event changes the answer</b><span class="t">Conditioning on the yearly maximum surge shows large shortening of joint return periods in British Columbia, but the paper finds much of this within natural variability.</span><span class="go">View on map</span></button>
+    <button class="x-story" type="button" data-story="0" aria-pressed="false"><span class="k">Finding 1</span><b>Surge and rain are most closely linked in the mid latitudes</b><span class="t">When events are picked from each year's maximum rainfall, dependence between the two drivers is strongest along Oregon, Washington and southern British Columbia. The threshold based definition gives weaker dependence along the whole coast.</span><span class="go">View on map</span></button>
+    <button class="x-story" type="button" data-story="1" aria-pressed="false"><span class="k">Finding 2</span><b>Compound extremes become more frequent in the north</b><span class="t">With the threshold based definition, the four model runs agree that by 2080 to 2099 compound extremes become five to ten times as frequent at some sites in Alaska and British Columbia.</span><span class="go">View on map</span></button>
+    <button class="x-story" type="button" data-story="2" aria-pressed="false"><span class="k">Finding 3</span><b>The event definition changes the answer</b><span class="t">Picking events from each year's maximum surge also gives large projected changes in the north, but the paper finds that many of these cannot be told apart from natural climate variability.</span><span class="go">View on map</span></button>
   </div>
 
   <div class="x-main">
@@ -241,23 +247,24 @@ table.x-t tbody tr:hover td{background:var(--band)}
       <div class="x-float x-ctrl" id="ctrl" role="group" aria-label="Map settings">
         <button class="x-collapse" type="button" id="collapse" aria-expanded="true">Hide</button>
         <div class="x-mini" id="mini"></div>
-        <div><span class="lbl">Show</span><div class="x-seg" id="s-metric">
+        <div><span class="lbl">Map variable</span><div class="x-seg" id="s-metric">
           <button type="button" data-v="out" aria-pressed="true" title="A plain-language summary of how the frequency of compound events changes, and whether models agree">Outlook</button>
           <button type="button" data-v="tau" aria-pressed="false">Dependence</button>
-          <button type="button" data-v="jrp" aria-pressed="false">Joint return period</button>
-          <button type="button" data-v="chg" aria-pressed="false">Change</button>
+          <button type="button" data-v="jrp" aria-pressed="false" title="Average years between compound events">Return period</button>
+          <button type="button" data-v="chg" aria-pressed="false" title="Percent change in joint return period from 2006 to 2025">Change in return period</button>
         </div></div>
         <div><span class="lbl">Event definition</span><div class="x-seg" id="s-method">
-          <button type="button" data-v="BMsurge" aria-pressed="true" title="Yearly maximum surge, paired with the largest precipitation within one day either side (AMS-P in the paper)">Max surge</button>
-          <button type="button" data-v="BMprecip" aria-pressed="false" title="Yearly maximum precipitation, paired with the largest surge within one day either side (AMP-S in the paper)">Max rain</button>
-          <button type="button" data-v="POT" aria-pressed="false" title="Surge and precipitation peaks above their 95th percentiles, paired when within 3 days (POT in the paper)">Peaks over threshold</button>
+          <button type="button" data-v="BMsurge" aria-pressed="true" title="Yearly maximum surge, paired with the largest precipitation within one day either side (AMS-P in the paper)">Annual max surge</button>
+          <button type="button" data-v="BMprecip" aria-pressed="false" title="Yearly maximum precipitation, paired with the largest surge within one day either side (AMP-S in the paper)">Annual max rainfall</button>
+          <button type="button" data-v="POT" aria-pressed="false" title="Surge and precipitation peaks above their 95th percentiles, paired when within 3 days (POT in the paper)">Both above threshold</button>
         </div></div>
-        <label class="x-tog"><input type="checkbox" id="agree"> <span>Fade sites where fewer than 3 of 4 models agree on the sign</span></label>
+        <label class="x-tog"><input type="checkbox" id="agree"> <span title="Agreement means the model runs point the same way. It is not a test of statistical significance and says nothing about the size of the change.">Fade sites where fewer than 3 of 4 model runs agree on the direction</span></label>
       </div>
 
       <div class="x-float x-tools">
         <form id="find" role="search"><input id="q" type="search" placeholder="Find a place, e.g. Tofino" aria-label="Find a coastal place"><button class="x-ib" type="submit" aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button></form>
         <button class="x-ib" type="button" id="cmp" aria-pressed="false" title="Swipe between two settings">Compare</button>
+        <button class="x-ib" type="button" id="reset" title="Restore the default view">Reset</button>
         <button class="x-ib" type="button" id="help" title="How to use this map">Guide</button>
         <button class="x-ib" type="button" id="fs" title="Full screen" aria-label="Full screen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
       </div>
@@ -270,13 +277,13 @@ table.x-t tbody tr:hover td{background:var(--band)}
       <div class="x-float x-legend" id="legend" aria-live="polite"></div>
       <div class="x-divider" id="divider"><button class="x-handle" type="button" id="handle" aria-label="Drag to compare the two sides"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 5 3 9l4 4M11 5l4 4-4 4"/></svg></button></div>
       <div class="x-float x-side-lbl" id="lblL"><b>Left side</b>
-        <select id="lMethod" aria-label="Left side event definition"><option value="BMsurge">Max surge</option><option value="BMprecip">Max rain</option><option value="POT">Peaks over threshold</option></select>
+        <select id="lMethod" aria-label="Left side event definition"><option value="BMsurge">Annual max surge</option><option value="BMprecip">Annual max rainfall</option><option value="POT">Both above threshold</option></select>
         <select id="lPeriod" aria-label="Left side period"><option value="0">2006 to 2025</option><option value="1">2031 to 2050</option><option value="2">2061 to 2080</option><option value="3">2080 to 2099</option></select>
         <select id="lMetric" aria-label="What both sides show"><option value="out">Outlook</option><option value="tau">Dependence</option><option value="jrp">Joint return period</option><option value="chg">Change</option></select>
         <button class="x-ib" type="button" id="cmpOff">Close compare</button>
       </div>
       <div class="x-float x-side-lbl" id="lblR"><b>Right side</b>
-        <select id="rMethod" aria-label="Right side event definition"><option value="BMsurge">Max surge</option><option value="BMprecip">Max rain</option><option value="POT">Peaks over threshold</option></select>
+        <select id="rMethod" aria-label="Right side event definition"><option value="BMsurge">Annual max surge</option><option value="BMprecip">Annual max rainfall</option><option value="POT">Both above threshold</option></select>
         <span style="font-size:.72rem;color:var(--muted)">Period: use the timeline below</span>
       </div>
       <div class="x-guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="card">
@@ -288,17 +295,17 @@ table.x-t tbody tr:hover td{background:var(--band)}
           <li><b>Click a site</b> on the map or the latitude chart, or search for a town, to see its full story, including how closely surge and rain are linked.</li>
           <li><b>Compare</b> swipes between two settings, such as today against late century, or one event definition against another.</li>
         </ol>
-        <p class="note">For research, education and planning support. Results come from four regional climate models under a high emissions scenario and do not replace site-specific engineering analysis.</p>
+        <p class="note">For research, education and planning support. The explorer estimates how often extreme surge and precipitation coincide; it is not an inundation map and does not show flood depth or damage. Results come from four regional climate model runs under a high emissions scenario (RCP8.5) and do not replace site-specific engineering analysis.</p>
         <button class="btn primary" type="button" id="gOk" style="justify-self:start">Close</button>
       </div></div>
 
       <div class="x-float x-time" role="group" aria-label="Time period">
         <button class="x-play" type="button" id="play" aria-label="Play through the periods"><svg viewBox="0 0 16 16" id="playico"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
         <div class="x-track" id="track"><span class="fill" id="fill"></span>
-          <button class="x-stop" type="button" data-p="0" aria-pressed="true"><i></i>Baseline<small>2006 to 2025</small></button>
-          <button class="x-stop" type="button" data-p="1" aria-pressed="false"><i></i>Near future<small>2031 to 2050</small></button>
-          <button class="x-stop" type="button" data-p="2" aria-pressed="false"><i></i>Mid century<small>2061 to 2080</small></button>
-          <button class="x-stop" type="button" data-p="3" aria-pressed="false"><i></i>Late century<small>2080 to 2099</small></button>
+          <button class="x-stop" type="button" data-p="0" aria-pressed="true"><i></i>2006 to 2025<small>Baseline</small></button>
+          <button class="x-stop" type="button" data-p="1" aria-pressed="false"><i></i>2031 to 2050<small>&nbsp;</small></button>
+          <button class="x-stop" type="button" data-p="2" aria-pressed="false"><i></i>2061 to 2080<small>&nbsp;</small></button>
+          <button class="x-stop" type="button" data-p="3" aria-pressed="false"><i></i>2080 to 2099<small>&nbsp;</small></button>
         </div>
         <span class="x-note" id="pnote" style="max-width:120px;font-size:.72rem;line-height:1.3"></span>
       </div>
@@ -325,7 +332,7 @@ table.x-t tbody tr:hover td{background:var(--band)}
   <div class="x-panel" style="margin-top:16px">
     <h3 id="zt-title">Regional summary</h3>
     <div class="x-scroll"><table class="x-t" id="ztable"></table></div>
-    <p class="x-note">Medians across the sites in each region. Regions follow the paper's West, Northwest, British Columbia and Alaska groups: California (south of 42°N), Oregon and Washington (42 to 48°N), British Columbia (48 to 54.5°N) and Alaska (north of 54.5°N). Sites north of 48°N, including the northern tip of Washington around the Strait of Juan de Fuca, are grouped with British Columbia. Click a row to zoom to that region.</p>
+    <p class="x-note">Medians across the sites in each region. Regions follow the paper's West, Northwest, British Columbia and Alaska groups: California (south of 42°N), Oregon and Washington (42 to 48°N), British Columbia (48 to 54.5°N) and Alaska (north of 54.5°N). Sites north of 48°N, including the northern tip of Washington around the Strait of Juan de Fuca, are grouped with British Columbia. Medians summarize the sampled coastal sites, not population or exposure. Click a row to zoom to that region.</p>
   </div>
 </div>
 </section>
@@ -368,20 +375,26 @@ table.x-t tbody tr:hover td{background:var(--band)}
   <text x="20" y="24" font-size="11">Schematic, not to scale</text>
   </g>
 </svg>
-    <div><h2 style="margin:0 0 10px">Why compound flooding matters</h2><p class="muted" style="margin:0 0 10px">A storm can push sea water onto the coast as storm surge while also dropping heavy rain on the land. When both arrive together, swollen rivers and storm drains cannot empty into a raised sea, so water backs up and floods are deeper and longer than either driver would cause alone.</p><p class="muted" style="margin:0">Designs that treat surge and rain separately can underestimate this risk. This explorer shows where along the Pacific coast the two drivers tend to coincide, and how that is projected to change.</p></div>
+    <div><h2 style="margin:0 0 10px">Why compound flooding matters</h2><p class="x-note" style="margin:0 0 10px;font-style:italic">Conceptual illustration of the physical process. The explorer evaluates how often the two drivers coincide; it does not simulate these hydraulic interactions.</p><p class="muted" style="margin:0 0 10px">A storm can push sea water onto the coast as storm surge while also dropping heavy rain on the land. When both arrive together, swollen rivers and storm drains cannot empty into a raised sea, so water backs up and flooding can become deeper, more extensive or longer lasting than either driver would cause alone.</p><p class="muted" style="margin:0">Designs that neglect the joint occurrence of surge and rainfall may underestimate compound flood hazards. This explorer shows where along the Pacific coast the two drivers tend to coincide, and how that is projected to change.</p></div>
   </div>
+  <figure class="x-photo">
+    <img src="img/photos/merbok-2022-usgs.jpg" alt="A Road Closed barrier chained across a coastal road in western Alaska that has been torn apart by storm surge, with breaking waves behind it" loading="lazy" width="1024" height="768">
+    <figcaption>Storm surge from Extratropical Typhoon Merbok tore up this coastal road in western Alaska in September 2022. The storm flooded more than 35 communities along about 1,300 miles of coast. The explorer's northern findings concern surge and rainfall extremes occurring together; this photograph documents the surge. Photo: Alaska Department of Transportation and Public Facilities, via USGS, public domain.</figcaption>
+  </figure>
   <div class="x-howto">
     <div><h3>Dependence</h3><p>Kendall's tau measures how strongly extreme surge and extreme precipitation tend to occur together at a site. Positive values mean that when one is high the other tends to be high too, so both can hit the coast at once. The map shows the mean across four regional climate models.</p></div>
     <div><h3>Joint return period</h3><p>The average number of years between compound events in which daily maximum surge and daily precipitation both exceed their own 98th percentile (for precipitation, the 98th percentile of wet days with at least 1 mm). It comes from a copula fitted to the paired events (the "AND" scenario). Shorter means more frequent. We show the median of the four models, because single models can give extremely large values where events almost never coincide.</p></div>
     <div><h3>Change and agreement</h3><p>Change is the percent change in the joint return period from the 2006 to 2025 baseline, averaged over the models and capped at +300%; where a compound event never occurs in the baseline but does in the future, the change is set to minus 100%. Warm colours mean compound events become more frequent. The agreement switch shows where at least 3 of 4 models agree on the direction, a simpler check than the bootstrap significance test in the paper.</p></div>
-    <div><h3>Outlook</h3><p>A plain-language summary for each site and period: compound events at least twice as frequent, more frequent, little change, less frequent, or models disagree (fewer than 3 of 4 models agree on the direction), which is drawn as an empty circle. It is built from the change in joint return period and the model agreement shown in the other views.</p></div>
-    <div><h3>The angle between surge and rain</h3><p>In each site's panel, surge and rain are drawn as two arrows. The narrower the angle, the more closely the two drivers move together; 90° means they are unrelated. The angle is the arccosine of a correlation estimated from Kendall's tau, following the "Angles" visualization of Radfar, Boumis, Moftakhari and colleagues (Geoscience Communication, 2025).</p></div>
+    <div><h3>Outlook</h3><p>A plain-language summary for each site and period, built from the mean change in joint return period across the four model runs: at least twice as frequent (return period shorter by 50% or more), more frequent (20% to 50% shorter), little change (between 20% shorter and 25% longer), less frequent (25% or more longer), or models disagree (fewer than 3 of 4 runs share the direction), drawn as an empty circle.</p></div>
+    <div><h3>The angle between surge and rain</h3><p>In each site's panel, surge and rain are drawn as two arrows. The narrower the angle, the more closely the two drivers move together; 90° means zero estimated correlation. The angle is the arccosine of a correlation estimated from Kendall's tau (using the relation r = sin(πτ/2)), following the "Angles" visualization of Radfar, Boumis, Moftakhari and colleagues (Geoscience Communication, 2025).</p></div>
   </div>
   <div class="prose" style="margin-top:34px;max-width:none">
     <h2 style="margin:0">Source and data</h2>
     <p class="muted">Fereshtehpour M., Casas-Prat M., Najafi M.R., Cousineau J. (2026). Changing patterns of compound coastal flooding along the Pacific coast of North America: precipitation-surge interactions under climate change. <i>Weather and Climate Extremes</i>, 54, 100963. <a href="https://doi.org/10.1016/j.wace.2026.100963" target="_blank" rel="noopener">doi.org/10.1016/j.wace.2026.100963</a></p>
-    <p class="muted">Storm surge comes from the Canadian Coastal Climate Risk Information System (Cousineau and Murphy, 2022), simulated with TELEMAC at about 250 m resolution along the coast. Precipitation comes from NA-CORDEX at 0.22°. Both are driven by four regional climate model runs (CanESM2-CanRCM4, CanESM2-CRCM5, GFDL-ESM2M-WRF and MPI-ESM-MR-CRCM5) under RCP8.5, the only scenario available for this surge dataset, so the projections are best read as an upper bound for long-term adaptation planning. The 500 sites are near-shore nodes at least 5 m deep, spread evenly along the coastline. The paper is open access. You can download the site summary table behind this map; please cite the paper if you use it.</p>
-    <div class="btns"><a class="btn primary" href="data/ccf_node_summary.csv" download>Download the site summary (CSV)</a><a class="btn" href="data/ccf_node_summary_README.txt" target="_blank" rel="noopener">Column guide</a><a class="btn" href="https://doi.org/10.1016/j.wace.2026.100963" target="_blank" rel="noopener">Read the paper</a></div>
+    <p class="muted">Storm surge comes from the Canadian Coastal Climate Risk Information System (Cousineau and Murphy, 2022), simulated with TELEMAC at about 250 m resolution along the coast. Precipitation comes from NA-CORDEX at 0.22°. Both are driven by four regional climate model runs (CanESM2-CanRCM4, CanESM2-CRCM5, GFDL-ESM2M-WRF and MPI-ESM-MR-CRCM5) under RCP8.5, a high emissions scenario and the only scenario available for this surge dataset. The projections illustrate potential changes under high emissions and do not cover the full range of possible climate futures. Two of the four runs share the same driving global model, so they are not four fully independent lines of evidence. The 500 sites are near-shore nodes at least 5 m deep, spread evenly along the coastline. The paper is open access.</p>
+    <p class="muted"><b>Data licence.</b> The site summary table behind this map is released under the Creative Commons Attribution 4.0 licence (CC BY 4.0). You may reuse it, including commercially, if you cite the paper above and this explorer (HydroClimEX Lab, Western University, hydroclimex.ca/ccf.html). Questions and corrections: <a href="mailto:mnajafi7@uwo.ca">mnajafi7@uwo.ca</a>.</p>
+    <p class="muted" style="font-family:var(--mono);font-size:.72rem">Explorer version 1.1, 28 November 2026. Site summary generated from the paper's node-level results (file Node_Summary_Tau_JRP_Agreement, 500 nodes).</p>
+    <div class="btns"><a class="btn primary" href="data/ccf_node_summary.csv" download>Download the site summary (CSV)</a><a class="btn" href="data/ccf_node_summary_README.txt" target="_blank" rel="noopener">Column guide</a><a class="btn" href="https://doi.org/10.1016/j.wace.2026.100963" target="_blank" rel="noopener">Read the paper</a><button class="btn" type="button" id="citebtn">Copy citation</button></div>
   </div>
 </div>
 </section>
@@ -400,7 +413,7 @@ table.x-t tbody tr:hover td{background:var(--band)}
 'use strict';
 var D=window.CCF_DATA; if(!D||!window.L) return;
 var NODES=D.nodes;
-var METHODS={BMsurge:'Yearly max surge',BMprecip:'Yearly max rain',POT:'Peaks over threshold'};
+var METHODS={BMsurge:'Annual max surge',BMprecip:'Annual max rainfall',POT:'Both above threshold'};
 var MCOL={BMsurge:'--depth',BMprecip:'--signal',POT:'--slate'};
 var PERIODS=['2006 to 2025','2031 to 2050','2061 to 2080','2080 to 2099'];
 var PSHORT=['Base','2040s','2070s','2090s'];
@@ -429,11 +442,11 @@ function div(v,lo,hi,warmNeg){if(v==null)return '#9aa';var neg=v<0,t=neg?v/lo:v/
 
 // Outlook classes from change in joint return period (mean of models) and sign agreement
 var CATS=[
- {k:'much',label:'At least twice as frequent',col:'#A33A1B'},
- {k:'more',label:'More frequent',col:'#F08A62'},
- {k:'same',label:'Little change',col:'#E8E2D6'},
- {k:'less',label:'Less frequent',col:'#5B93C7'},
- {k:'unc',label:'Models disagree',col:'#5E6B78',hollow:true}
+ {k:'much',label:'At least twice as frequent',rule:'return period shorter by 50% or more',col:'#A33A1B'},
+ {k:'more',label:'More frequent',rule:'shorter by 20% to 50%',col:'#F08A62'},
+ {k:'same',label:'Little change',rule:'between 20% shorter and 25% longer',col:'#E8E2D6'},
+ {k:'less',label:'Less frequent',rule:'longer by 25% or more',col:'#5B93C7'},
+ {k:'unc',label:'Models disagree',rule:'fewer than 3 of 4 runs share the direction',col:'#5E6B78',hollow:true}
 ];
 var CI={};CATS.forEach(function(c,i){CI[c.k]=i;});
 function sw(c,extra){return c.hollow?'background:transparent;border:1.6px solid '+c.col+';box-sizing:border-box;'+(extra||''):'background:'+c.col+';'+(extra||'');}
@@ -536,14 +549,14 @@ function render(){
 }
 
 function legend(){var sc=SC[S.metric],el=$('legend');
-  if(S.metric==='out'){el.innerHTML='<b>'+sc.title+'</b><div class="x-cats">'+CATS.map(function(c){return '<div><i style="'+sw(c)+'"></i>'+c.label+'</div>';}).join('')+'</div><div class="ends" style="margin-top:6px"><span>At least 3 of 4 models must agree on the direction; otherwise the site is shown as an empty circle.</span></div>';return;}
+  if(S.metric==='out'){el.innerHTML='<b>'+sc.title+'</b><div class="x-cats">'+CATS.map(function(c){return '<div title="'+c.rule+'"><i style="'+sw(c)+'"></i>'+c.label+'</div>';}).join('')+'<div style="margin-top:5px;font-size:.66rem;color:var(--muted);line-height:1.35">Classes by mean change in joint return period: shorter by 50% or more; 20% to 50% shorter; between 20% shorter and 25% longer; 25% or more longer.</div>'+'</div><div class="ends" style="margin-top:6px"><span>Empty circle: fewer than 3 of 4 runs share the direction. Agreement is not a test of significance.</span></div>';return;}
   el.innerHTML='<b>'+sc.title+'</b><div class="bar" style="background:'+sc.bar()+'"></div><div class="ticks">'+sc.ticks.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div><div class="ends"><span>'+sc.ends[0]+'</span><span>'+sc.ends[1]+'</span></div>';}
 function mini(){$('mini').textContent=SC[S.metric].short+' · '+METHODS[S.method]+' · '+PERIODS[S.period];}
 
 function timeline(){
   document.querySelectorAll('.x-stop').forEach(function(b){var p=+b.dataset.p;b.setAttribute('aria-pressed',p===S.period?'true':'false');b.classList.toggle('done',p<S.period);b.disabled=(needsFuture(S.metric)&&p===0);});
   $('fill').style.width=(75*(S.period/3))+'%';
-  $('pnote').textContent=needsFuture(S.metric)?'Compared with 2006 to 2025':'';
+  $('pnote').textContent=needsFuture(S.metric)?'Change from 2006 to 2025. Periods are 20 year climate windows.':'Periods are 20 year climate windows, not a forecast.';
 }
 
 /* ---------- regional table ---------- */
@@ -658,7 +671,7 @@ function detail(n){
    '<p>'+plain(n)+'</p>'+
    '<div class="x-ang"><p style="margin-bottom:2px"><b style="color:var(--ink)">How closely surge and rain move together</b></p>'+ang.svg+'<div class="x-keys">'+ang.keys+'</div><p style="margin-top:6px">'+ang.text+' A narrower angle means the two drivers are more likely to peak together; 90° means unrelated.</p></div>'+
    '<div class="x-chart"><p style="margin-bottom:4px"><b style="color:var(--ink)">'+ml+'</b>, all three event definitions</p>'+chartSVG(n)+'</div>'+
-   '<div class="x-keys"><span><i style="background:var(--depth)"></i>Max surge</span><span><i style="background:var(--signal)"></i>Max rain</span><span><i style="background:var(--slate)"></i>Peaks over threshold</span></div>'+
+   '<div class="x-keys"><span><i style="background:var(--depth)"></i>Annual max surge</span><span><i style="background:var(--signal)"></i>Annual max rainfall</span><span><i style="background:var(--slate)"></i>Both above threshold</span></div>'+
    '<p>Filled points: at least 3 of 4 models agree on the sign. Hollow points: models disagree.</p>'+
    '<div class="x-scroll"><table class="x-t"><thead><tr><th>Period</th><th>Tau (agree)</th><th>Joint RP (yr)</th><th>Change (agree)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
    '<div class="x-actions"><button class="x-ib" type="button" id="zoomto">Zoom to site</button><button class="x-ib" type="button" id="share">Copy link to this view</button></div>';
@@ -715,7 +728,9 @@ document.querySelectorAll('.x-story').forEach(function(b){b.onclick=function(){s
 
 // guide
 function guide(on){$('guide').classList.toggle('on',on);if(on)$('gOk').focus();else try{localStorage.setItem('ccfGuideSeen','1');}catch(e){}}
-$('help').onclick=function(){guide(true);};$('gOk').onclick=function(){guide(false);};
+$('help').onclick=function(){guide(true);};
+$('citebtn').onclick=function(){var b=this,c='Fereshtehpour, M., Casas-Prat, M., Najafi, M. R., and Cousineau, J. (2026). Changing patterns of compound coastal flooding along the Pacific coast of North America: precipitation-surge interactions under climate change. Weather and Climate Extremes, 54, 100963. https://doi.org/10.1016/j.wace.2026.100963. Interactive explorer: HydroClimEX Lab, Western University, https://hydroclimex.ca/ccf.html';(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.textContent='Citation copied';},function(){b.textContent='Copy failed';});setTimeout(function(){b.textContent='Copy citation';},2200);};
+$('reset').onclick=function(){stop();S.metric='out';S.method='POT';S.period=3;S.agree=false;S.cmp=false;S.sel=null;map.removeLayer(ring);map.removeLayer(pulse);$('detail').innerHTML='<h3>Site details</h3><p>Click any dot on the map or the latitude chart below, or search for a place, to see how compound flooding changes at that site across all event definitions and periods.</p>';clearStory();render();home();};$('gOk').onclick=function(){guide(false);};
 $('guide').addEventListener('click',function(ev){if(ev.target===this)guide(false);});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&$('guide').classList.contains('on'))guide(false);});
 
