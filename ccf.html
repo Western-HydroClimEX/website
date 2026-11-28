@@ -171,9 +171,12 @@ table.x-t tbody tr:hover td{background:var(--band)}
 .x-ang svg{width:100%;height:auto;display:block}
 .x-ang text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
 /* primer */
-.x-primer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:34px}
+.x-primer{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:34px}
+.x-primer > div{columns:2;column-gap:36px}
+@media (max-width:860px){.x-primer > div{columns:1}}
+.x-primer > div h2,.x-primer > div .x-note{column-span:all}
 @media (max-width:860px){.x-primer{grid-template-columns:minmax(0,1fr)}}
-.x-primer svg{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
+.x-primer svg{width:100%;height:auto;display:block;border-radius:6px}
 .x-primer svg text{font-family:var(--body)}
 
 /* ===== design pass: flat, restrained, agency style ===== */
@@ -340,42 +343,114 @@ table.x-t tbody tr:hover td{background:var(--band)}
 <section style="background:var(--band);border-top:1px solid var(--line)">
 <div class="wrap">
   <div class="x-primer">
-    <svg viewBox="0 0 640 320" role="img" aria-labelledby="prT prD" style="background:var(--surface)"><title id="prT">Cross-section of a compound coastal flood</title><desc id="prD">Storm surge raises the sea above its normal level while rainfall runoff raises the river. With the outlet blocked by the high sea, river water backs up and floods the low-lying coast.</desc>
-  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#C24F29" stroke-width="1.4"/></pattern></defs>
-  <g font-family="Public Sans, system-ui, sans-serif" font-size="12" fill="#4D6273">
-  <!-- sea at surge level -->
-  <path d="M20 168 L262 168 L262 270 L20 270Z" fill="#1D5C96" opacity=".85"/>
-  <path d="M20 196 L262 196" stroke="#fff" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <!-- flooded low-lying land -->
-  <path d="M262 168 L392 168 L392 182 C360 186 320 190 262 196Z" fill="url(#hatch)" opacity=".9"/>
-  <path d="M262 168 L392 168" stroke="#C24F29" stroke-width="1.6"/>
-  <!-- ground profile -->
-  <path d="M20 270 L180 262 L262 196 C320 190 360 186 392 182 C450 174 520 150 620 120 L620 300 L20 300Z" fill="#E7E2D6" stroke="#0E2233" stroke-width="1.6"/>
-  <!-- river stage on land, sloping toward the coast -->
-  <path d="M392 168 C450 160 520 138 620 108" stroke="#1D5C96" stroke-width="3" fill="none"/>
-  <!-- rainfall -->
-  <g stroke="#7FAED4" stroke-width="1.3">
-    <line x1="430" y1="40" x2="422" y2="62"/><line x1="460" y1="40" x2="452" y2="62"/><line x1="490" y1="40" x2="482" y2="62"/><line x1="520" y1="40" x2="512" y2="62"/><line x1="550" y1="40" x2="542" y2="62"/><line x1="580" y1="40" x2="572" y2="62"/>
-    <line x1="445" y1="74" x2="437" y2="96"/><line x1="475" y1="74" x2="467" y2="96"/><line x1="505" y1="74" x2="497" y2="96"/><line x1="535" y1="74" x2="527" y2="96"/><line x1="565" y1="74" x2="557" y2="96"/>
+    <svg viewBox="0 0 1200 560" role="img" aria-labelledby="prT prD" style="background:#0E2233;border-radius:6px">
+<title id="prT">How compound coastal flooding happens</title>
+<desc id="prD">Two cross-sections of the same coast. In normal conditions the river drains freely into the sea. During a compound event, storm surge raises the sea while heavy rain swells the river; the river cannot drain and water backs up over the low-lying coast.</desc>
+<defs>
+  <linearGradient id="sea1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B7EB5"/><stop offset="1" stop-color="#153F66"/></linearGradient>
+  <linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6FA3"/><stop offset="1" stop-color="#0F2F4F"/></linearGradient>
+  <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3A55"/><stop offset="1" stop-color="#2E5D80"/></linearGradient>
+  <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11202E"/><stop offset="1" stop-color="#2B3F4F"/></linearGradient>
+  <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C9A7B"/><stop offset="1" stop-color="#5E6B55"/></linearGradient>
+  <linearGradient id="flood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9602F" stop-opacity=".92"/><stop offset="1" stop-color="#8C3A1A" stop-opacity=".92"/></linearGradient>
+  <pattern id="rain" width="14" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><line x1="7" y1="0" x2="7" y2="11" stroke="#CFE3F3" stroke-width="1.4" stroke-linecap="round" opacity=".85"/></pattern>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#fff"/></marker>
+  <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#FFD9C4"/></marker>
+  <clipPath id="pL"><rect x="0" y="0" width="590" height="560"/></clipPath>
+  <clipPath id="pR"><rect x="610" y="0" width="590" height="560"/></clipPath>
+</defs>
+<g font-family="Public Sans, system-ui, sans-serif">
+
+<!-- ===== LEFT PANEL: normal conditions ===== -->
+<g clip-path="url(#pL)">
+  <rect x="0" y="0" width="590" height="560" fill="url(#sky1)"/>
+  <g fill="#4F6678" opacity=".9"><ellipse cx="420" cy="120" rx="90" ry="30"/><ellipse cx="500" cy="106" rx="80" ry="28"/></g><rect x="360" y="130" width="230" height="150" fill="url(#rain)" opacity=".55"/>
+  <!-- distant hills -->
+  <path d="M250 300 C330 250 400 240 470 262 C520 278 560 268 590 258 L590 330 L250 330Z" fill="#3F5A62" opacity=".8"/>
+  <!-- sea -->
+  <path d="M0 330 C60 324 120 336 180 330 L260 332 L260 560 L0 560Z" fill="url(#sea1)"/>
+  <path d="M0 330 C60 324 120 336 180 330 L260 332" fill="none" stroke="#9CC6E6" stroke-width="2"/>
+  <!-- land: coastal plain rising inland -->
+  <path d="M260 332 C300 330 330 322 370 318 C420 312 470 300 520 282 C545 272 570 262 590 256 L590 560 L260 560Z" fill="url(#land)"/>
+  <!-- river channel -->
+  <path d="M590 262 C540 276 490 292 440 306 C400 318 340 326 262 334" fill="none" stroke="#2E6FA6" stroke-width="12" stroke-linecap="round"/>
+  <path d="M590 262 C540 276 490 292 440 306 C400 318 340 326 262 334" fill="none" stroke="#6FA6D4" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 16"/>
+  <!-- flow arrow -->
+  <path d="M470 294 C430 306 390 316 330 324" fill="none" stroke="#fff" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="470" y="286" font-size="12" fill="#fff" font-weight="600">River drains to sea</text>
+  <!-- town -->
+  <g fill="#E8EEF2">
+    <rect x="300" y="286" width="22" height="28"/><path d="M297 288 311 272 325 288Z" fill="#B9C6D0"/>
+    <rect x="334" y="280" width="28" height="34"/><path d="M331 282 348 264 365 282Z" fill="#B9C6D0"/>
+    <rect x="374" y="288" width="18" height="22"/><path d="M371 290 383 278 395 290Z" fill="#B9C6D0"/>
   </g>
+  <!-- sea level marker -->
+  <line x1="40" y1="330" x2="40" y2="400" stroke="#CFE3F3" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="48" y="404" font-size="12" fill="#CFE3F3">Normal sea level</text>
+  <!-- caption -->
+  <rect x="0" y="0" width="590" height="46" fill="#0E2233" opacity=".55"/>
+  <text x="22" y="30" font-size="17" fill="#fff" font-weight="700">Ordinary storm</text>
+  <text x="170" y="30" font-size="13" fill="#CFE3F3">rain on land, sea near normal: runoff drains away</text>
+</g>
+
+<!-- ===== RIGHT PANEL: compound event ===== -->
+<g clip-path="url(#pR)">
+  <rect x="610" y="0" width="590" height="560" fill="url(#sky2)"/>
+  <!-- storm clouds -->
+  <g fill="#3E4C58"><ellipse cx="760" cy="90" rx="120" ry="40"/><ellipse cx="880" cy="70" rx="150" ry="46"/><ellipse cx="1030" cy="92" rx="130" ry="40"/><ellipse cx="1140" cy="80" rx="90" ry="34"/></g>
+  <g fill="#55646F"><ellipse cx="800" cy="68" rx="90" ry="30"/><ellipse cx="960" cy="52" rx="110" ry="32"/></g>
+  <!-- rain over land and sea -->
+  <rect x="700" y="100" width="500" height="200" fill="url(#rain)"/>
+  <!-- distant hills -->
+  <path d="M860 300 C940 250 1010 240 1080 262 C1130 278 1170 268 1200 258 L1200 330 L860 330Z" fill="#33454B" opacity=".9"/>
+  <!-- land first -->
+  <path d="M870 332 C910 330 940 322 980 318 C1030 312 1080 300 1130 282 C1155 272 1180 262 1200 256 L1200 560 L870 560Z" fill="url(#land)"/>
+  <!-- surge-raised sea: higher level with waves, spilling onto the plain -->
+  <path d="M610 286 C650 274 690 296 730 284 C770 272 810 294 850 282 C860 280 866 282 872 284 L872 560 L610 560Z" fill="url(#sea2)"/>
+  <path d="M610 286 C650 274 690 296 730 284 C770 272 810 294 850 282 C860 280 866 282 872 284" fill="none" stroke="#BFE0F5" stroke-width="2.5"/>
+  <!-- normal sea level reference -->
+  <line x1="610" y1="330" x2="866" y2="330" stroke="#CFE3F3" stroke-width="1.2" stroke-dasharray="4 4" opacity=".9"/>
+  <text x="640" y="346" font-size="11.5" fill="#CFE3F3">Normal sea level</text>
   <!-- surge height marker -->
-  <g stroke="#0E2233" stroke-width="1.2"><line x1="70" y1="168" x2="70" y2="196"/><path d="M66 173 70 168 74 173M66 191 70 196 74 191" fill="none"/></g>
-  <!-- flow arrows -->
-  <path d="M606 92 C566 106 524 120 476 136" fill="none" stroke="#0E2233" stroke-width="1.3" marker-end="url(#ah)"/>
-  <defs><marker id="ah" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#0E2233"/></marker></defs>
-  <!-- labels -->
-  <text x="80" y="186" fill="#fff" font-weight="600">Storm surge</text>
-  <text x="30" y="212" fill="#fff" opacity=".9">Normal sea level</text>
-  <text x="430" y="30" fill="#0E2233" font-weight="600">Heavy rainfall</text>
-  <text x="482" y="186" fill="#0E2233" font-weight="600">River carrying runoff</text>
-  <line x1="530" y1="174" x2="545" y2="142" stroke="#4D6273" stroke-width="1"/>
-  <text x="250" y="132" fill="#C24F29" font-weight="700">Backwater flooding</text>
-  <text x="250" y="148" fill="#4D6273">River cannot drain into the raised sea</text>
-  <line x1="320" y1="152" x2="322" y2="174" stroke="#4D6273" stroke-width="1"/>
-  <text x="20" y="24" font-size="11">Schematic, not to scale</text>
+  <g stroke="#fff" stroke-width="1.6"><line x1="625" y1="286" x2="625" y2="330"/><path d="M620 292 625 286 630 292M620 324 625 330 630 324" fill="none"/></g>
+  <text x="634" y="310" font-size="13" fill="#fff" font-weight="700">Storm surge</text>
+  <!-- swollen river: wider, higher -->
+  <path d="M1200 254 C1150 270 1100 288 1050 302 C1010 314 950 320 872 324" fill="none" stroke="#2E6FA6" stroke-width="22" stroke-linecap="round"/>
+  <path d="M1200 254 C1150 270 1100 288 1050 302 C1010 314 950 320 872 324" fill="none" stroke="#6FA6D4" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 16"/>
+  <!-- backwater flood over the plain -->
+  <path d="M872 284 C900 286 930 288 960 292 C990 296 1010 302 1030 306 L1030 316 C1000 318 960 318 930 318 C900 318 880 320 872 322Z" fill="url(#flood)"/>
+  <path d="M872 284 C900 286 930 288 960 292 C990 296 1010 302 1030 306" fill="none" stroke="#FFD9C4" stroke-width="2"/>
+  <!-- blocked flow: arrow turning back -->
+  <path d="M1080 292 C1040 304 1000 312 950 316" fill="none" stroke="#fff" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M905 300 C920 290 940 288 960 292" fill="none" stroke="#FFD9C4" stroke-width="2.4" marker-end="url(#arw)"/>
+  <!-- town in water -->
+  <g fill="#E8EEF2">
+    <rect x="910" y="286" width="22" height="28"/><path d="M907 288 921 272 935 288Z" fill="#B9C6D0"/>
+    <rect x="944" y="280" width="28" height="34"/><path d="M941 282 958 264 975 282Z" fill="#B9C6D0"/>
+    <rect x="984" y="288" width="18" height="22"/><path d="M981 290 993 278 1005 290Z" fill="#B9C6D0"/>
   </g>
+  <path d="M872 296 C910 294 950 296 990 300 C1010 302 1022 304 1030 306 L1030 318 C990 320 940 322 872 324Z" fill="#C9602F" opacity=".72"/><path d="M872 296 C910 294 950 296 990 300 C1010 302 1022 304 1030 306" fill="none" stroke="#FFD9C4" stroke-width="1.5" opacity=".9"/>
+  <!-- labels -->
+  <text x="1185" y="236" font-size="13" fill="#fff" font-weight="700" text-anchor="end">Heavy rain swells the river</text>
+  <rect x="884" y="368" width="300" height="78" rx="4" fill="#0E2233" opacity=".82"/>
+  <text x="898" y="392" font-size="14" fill="#FFD9C4" font-weight="700">Backwater flooding</text>
+  <text x="898" y="412" font-size="12.5" fill="#F3E7DE">River cannot drain into the raised sea,</text><text x="898" y="430" font-size="12.5" fill="#F3E7DE">so water backs up over the low-lying coast</text>
+  <line x1="960" y1="368" x2="945" y2="320" stroke="#FFD9C4" stroke-width="1.2"/>
+  <!-- caption -->
+  <rect x="610" y="0" width="590" height="46" fill="#0E2233" opacity=".55"/>
+  <text x="632" y="30" font-size="17" fill="#fff" font-weight="700">Compound event</text>
+  <text x="800" y="30" font-size="13" fill="#CFE3F3">surge and heavy rain together: deeper, longer flooding</text>
+</g>
+
+<!-- divider and footer -->
+<rect x="590" y="0" width="20" height="560" fill="#0E2233"/>
+<rect x="0" y="512" width="1200" height="48" fill="#0E2233"/>
+<text x="22" y="541" font-size="12" fill="#9FB3C4">Conceptual illustration, not to scale. The explorer measures how often the two drivers coincide; it does not simulate these hydraulic interactions.</text>
+<text x="1178" y="541" font-size="12" fill="#9FB3C4" text-anchor="end">HydroClimEX Lab</text>
+</g>
 </svg>
-    <div><h2 style="margin:0 0 10px">Why compound flooding matters</h2><p class="x-note" style="margin:0 0 10px;font-style:italic">Conceptual illustration of the physical process. The explorer evaluates how often the two drivers coincide; it does not simulate these hydraulic interactions.</p><p class="muted" style="margin:0 0 10px">A storm can push sea water onto the coast as storm surge while also dropping heavy rain on the land. When both arrive together, swollen rivers and storm drains cannot empty into a raised sea, so water backs up and flooding can become deeper, more extensive or longer lasting than either driver would cause alone.</p><p class="muted" style="margin:0">Designs that neglect the joint occurrence of surge and rainfall may underestimate compound flood hazards. This explorer shows where along the Pacific coast the two drivers tend to coincide, and how that is projected to change.</p></div>
+
+    <div><h2 style="margin:0 0 10px">Why compound flooding matters</h2><p class="muted" style="margin:0 0 10px">A storm can push sea water onto the coast as storm surge while also dropping heavy rain on the land. When both arrive together, swollen rivers and storm drains cannot empty into a raised sea, so water backs up and flooding can become deeper, more extensive or longer lasting than either driver would cause alone.</p><p class="muted" style="margin:0">Designs that neglect the joint occurrence of surge and rainfall may underestimate compound flood hazards. This explorer shows where along the Pacific coast the two drivers tend to coincide, and how that is projected to change.</p></div>
   </div>
   <figure class="x-photo">
     <img src="img/photos/merbok-2022-usgs.jpg" alt="A Road Closed barrier chained across a coastal road in western Alaska that has been torn apart by storm surge, with breaking waves behind it" loading="lazy" width="1024" height="768">
