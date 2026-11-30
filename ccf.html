@@ -59,7 +59,7 @@
 /* tools top right */
 .x-tools{top:12px;right:12px;padding:6px;display:flex;gap:6px;align-items:center}
 .x-tools form{display:flex;gap:4px}
-.x-tools input{font:inherit;font-size:.82rem;width:150px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}
+.x-tools input{font:inherit;font-size:.82rem;width:130px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}
 .x-ib{font:inherit;font-size:.78rem;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
 .x-ib:hover{border-color:var(--depth)}
 .x-ib[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -159,6 +159,23 @@ table.x-t tbody tr:hover td{background:var(--band)}
 @media (max-width:860px){.x-photo{grid-template-columns:minmax(0,1fr)}}
 .x-photo img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
 .x-photo figcaption{font-size:.9rem;color:var(--muted);line-height:1.55}
+/* findings panel on the map */
+.x-findings{top:104px;right:56px;width:min(340px,calc(100% - 80px));max-height:calc(100% - 180px);overflow:auto;padding:0;z-index:650}
+.x-findings[hidden]{display:none}
+.x-fhead{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.x-fhead b{font-size:.9rem}
+.x-flist{display:grid}
+.x-fitem{display:grid;gap:5px;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px;cursor:pointer}
+.x-fitem:last-child{border-bottom:0}
+.x-fitem:hover{background:var(--band)}
+.x-fitem[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--depth)}
+.x-fitem .k{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.x-fitem b{font-size:.92rem;line-height:1.3}
+.x-fitem .t{font-size:.8rem;color:var(--muted);line-height:1.45}
+.x-fitem .go{font-size:.78rem;font-weight:600;color:var(--depth);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.x-cmp .x-findings{display:none}
+.x-mapbox.x-fopen .x-legend{display:none}
+@media (max-width:760px){.x-findings{top:12px;right:12px;left:12px;width:auto;max-height:calc(100% - 200px)}}
 /* guide */
 .x-guide{position:absolute;inset:0;z-index:700;display:none;place-items:center;background:rgba(8,20,30,.45);padding:16px}
 .x-guide.on{display:grid}
@@ -265,9 +282,10 @@ table.x-t tbody tr:hover td{background:var(--band)}
       </div>
 
       <div class="x-float x-tools">
-        <form id="find" role="search"><input id="q" type="search" placeholder="Find a place, e.g. Tofino" aria-label="Find a coastal place"><button class="x-ib" type="submit" aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button></form>
+        <form id="find" role="search"><input id="q" type="search" placeholder="Find a place" aria-label="Find a coastal place"><button class="x-ib" type="submit" aria-label="Search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg></button></form>
         <button class="x-ib" type="button" id="cmp" aria-pressed="false" title="Swipe between two settings">Compare</button>
-        <button class="x-ib" type="button" id="reset" title="Restore the default view">Reset</button>
+        <button class="x-ib" type="button" id="reset" title="Restore the default view" aria-label="Reset view"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9"/><path d="M2.5 2.5v3h3"/></svg></button>
+        <button class="x-ib" type="button" id="findbtn" title="Key findings from the paper" aria-expanded="false" aria-controls="findpanel">Findings</button>
         <button class="x-ib" type="button" id="help" title="How to use this map">Guide</button>
         <button class="x-ib" type="button" id="fs" title="Full screen" aria-label="Full screen"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5 9 7M2.5 13.5 7 9"/></svg></button>
       </div>
@@ -288,6 +306,14 @@ table.x-t tbody tr:hover td{background:var(--band)}
       <div class="x-float x-side-lbl" id="lblR"><b>Right side</b>
         <select id="rMethod" aria-label="Right side event definition"><option value="BMsurge">Annual max surge</option><option value="BMprecip">Annual max rainfall</option><option value="POT">Both above threshold</option></select>
         <span style="font-size:.72rem;color:var(--muted)">Period: use the timeline below</span>
+      </div>
+      <div class="x-float x-findings" id="findpanel" role="region" aria-label="Key findings" hidden>
+        <div class="x-fhead"><b>Key findings</b><button class="x-ib" type="button" id="findclose" aria-label="Close findings">Close</button></div>
+        <div class="x-flist">
+          <button class="x-fitem" type="button" data-story="0"><span class="k">Finding 1</span><b>Surge and rain are most closely linked in the mid latitudes</b><span class="t">When events are picked from each year's maximum rainfall, dependence is strongest along Oregon, Washington and southern British Columbia. The threshold based definition gives weaker dependence along the whole coast.</span><span class="go">View on map</span></button>
+          <button class="x-fitem" type="button" data-story="1"><span class="k">Finding 2</span><b>Compound extremes become more frequent in the north</b><span class="t">With the threshold based definition, the four model runs agree that by 2080 to 2099 compound extremes become five to ten times as frequent at some sites in Alaska and British Columbia.</span><span class="go">View on map</span></button>
+          <button class="x-fitem" type="button" data-story="2"><span class="k">Finding 3</span><b>The event definition changes the answer</b><span class="t">Picking events from each year's maximum surge also gives large projected changes in the north, but the paper finds that many of these cannot be told apart from natural climate variability.</span><span class="go">View on map</span></button>
+        </div>
       </div>
       <div class="x-guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="card">
         <h3 id="gTitle">Using this map</h3>
@@ -770,7 +796,7 @@ document.querySelectorAll('.x-stop').forEach(function(b){b.onclick=function(){if
 document.querySelectorAll('[data-base]').forEach(function(b){b.onclick=function(){setBase(b.dataset.base);};});
 $('collapse').onclick=function(){var c=$('ctrl'),m=c.classList.toggle('min');this.textContent=m?'Show':'Hide';this.setAttribute('aria-expanded',m?'false':'true');};
 $('fs').onclick=function(){var b=$('mapbox');if(document.fullscreenElement)document.exitFullscreen();else if(b.requestFullscreen)b.requestFullscreen();};
-document.addEventListener('fullscreenchange',function(){setTimeout(function(){map.invalidateSize();clip();},120);});
+document.addEventListener('fullscreenchange',function(){var fs=!!document.fullscreenElement;findings(fs);setTimeout(function(){map.invalidateSize();clip();},120);});
 
 // compare
 function setCmp(on){S.cmp=on;if(on){if(LS.method===S.method&&LS.period===S.period){LS.period=needsFuture(S.metric)?1:0;if(LS.period===S.period)LS.period=S.period===1?3:1;}}render();}
@@ -796,10 +822,17 @@ $('play').onclick=function(){if(timer){stop();return;}var lo=needsFuture(S.metri
   timer=setInterval(function(){if(S.period>=3){stop();return;}S.period++;render();},1500);};
 
 // stories
-function clearStory(){document.querySelectorAll('.x-story').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+function clearStory(){document.querySelectorAll('.x-story,.x-fitem').forEach(function(b){b.setAttribute('aria-pressed','false');});}
+function runStory(idx){stop();if($('guide').classList.contains('on'))guide(false);var st=STORIES[idx];S.metric=st.metric;S.method=st.method;S.period=st.period;S.agree=st.agree;
+  if(st.cmp){LS.method=st.cmp.method;LS.period=st.cmp.period;S.cmp=true;S.split=.5;}else S.cmp=false;
+  clearStory();document.querySelectorAll('.x-story[data-story="'+idx+'"],.x-fitem[data-story="'+idx+'"]').forEach(function(x){x.setAttribute('aria-pressed','true');});render();if(st.fit)fitTo(st.fit);else home();}
+document.querySelectorAll('.x-fitem').forEach(function(b){b.onclick=function(){runStory(+b.dataset.story);};});
+function findings(on){var p=$('findpanel');p.hidden=!on;$('mapbox').classList.toggle('x-fopen',on);$('findbtn').setAttribute('aria-pressed',on?'true':'false');$('findbtn').setAttribute('aria-expanded',on?'true':'false');}
+$('findbtn').onclick=function(){findings($('findpanel').hidden);};
+$('findclose').onclick=function(){findings(false);};
 document.querySelectorAll('.x-story').forEach(function(b){b.onclick=function(){stop();if($('guide').classList.contains('on'))guide(false);var st=STORIES[+b.dataset.story];S.metric=st.metric;S.method=st.method;S.period=st.period;S.agree=st.agree;
   if(st.cmp){LS.method=st.cmp.method;LS.period=st.cmp.period;S.cmp=true;S.split=.5;}else S.cmp=false;
-  clearStory();b.setAttribute('aria-pressed','true');render();if(st.fit)fitTo(st.fit);else home();$('mapbox').scrollIntoView({behavior:'smooth',block:'center'});};});
+  clearStory();document.querySelectorAll('.x-story[data-story="'+b.dataset.story+'"],.x-fitem[data-story="'+b.dataset.story+'"]').forEach(function(x){x.setAttribute('aria-pressed','true');});render();if(st.fit)fitTo(st.fit);else home();$('mapbox').scrollIntoView({behavior:'smooth',block:'center'});};});
 
 // guide
 function guide(on){$('guide').classList.toggle('on',on);if(on)$('gOk').focus();else try{localStorage.setItem('ccfGuideSeen','1');}catch(e){}}
